@@ -24,6 +24,7 @@ const SPIN = 5;            // idle auto-spin, deg/s
 const DRAG = 0.28;         // deg per px dragged
 const RY_RATIO = 0.13;     // vertical squash of the ellipse, relative to its width
 const IDLE_MS = 3500;      // auto-spin resumes this long after the last interaction
+const STEP_MS = 3200;      // phones: dwell on each card this long before stepping to the next
 
 // Position of card i for a ring angle. Front of the ring (cos=1) sits low, large and bright.
 function place(i: number, n: number, angle: number, rx: number) {
@@ -35,14 +36,14 @@ function place(i: number, n: number, angle: number, rx: number) {
     opacity: +(0.1 + 0.9 * d ** 2.5).toFixed(3),
     zIndex: Math.round(d * 100),
     // on narrow rings the side cards overlap, so only the front card keeps its caption
-    label: rx < 320 ? Math.min(1, Math.max(0, (d - 0.88) / 0.1)) : 1,
+    label: rx < 320 ? Math.min(1, Math.max(0, (d - 0.96) / 0.03)) : 1,
   };
 }
 
 export default function HeroCover(p: Props) {
   const stageRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const s = useRef({ angle: 0, vel: 0, target: null as number | null, rx: 440, hover: false, auto: true, visible: true, reduce: false, last: 0, paused: false,
+  const s = useRef({ angle: 0, vel: 0, target: null as number | null, rx: 440, hover: false, auto: true, visible: true, reduce: false, last: 0, paused: false, step: false, stepAt: 0,
     drag: null as null | { x: number; last: number; t: number; moved: boolean; id: number } });
   const n = p.items.length;
 
@@ -73,8 +74,13 @@ export default function HeroCover(p: Props) {
     const stage = stageRef.current!;
     st.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (st.reduce) st.auto = false;
+    st.stepAt = performance.now();
 
-    const ro = new ResizeObserver(([e]) => { st.rx = Math.min(Math.max(e.contentRect.width, window.innerWidth * 0.8) * 0.45, 620); });
+    // Phones step card by card with the neighbours peeking in from the edges; wider screens spin freely.
+    const ro = new ResizeObserver(([e]) => {
+      st.step = window.innerWidth < 640;
+      st.rx = st.step ? Math.min(window.innerWidth * 0.62, 300) : Math.min(Math.max(e.contentRect.width, window.innerWidth * 0.8) * 0.45, 620);
+    });
     ro.observe(stage);
     const io = new IntersectionObserver(([e]) => { st.visible = e.isIntersecting; });
     io.observe(stage);
@@ -88,6 +94,7 @@ export default function HeroCover(p: Props) {
     };
     stage.addEventListener('wheel', wheel, { passive: false });
 
+    const snap = (a: number) => Math.round(a / (360 / n)) * (360 / n);
     let raf = 0, prev = performance.now();
     const frame = (now: number) => {
       const dt = Math.min((now - prev) / 1000, 0.05);
@@ -101,8 +108,13 @@ export default function HeroCover(p: Props) {
         } else if (Math.abs(st.vel) > 1) {
           st.angle += st.vel * dt;
           st.vel *= Math.pow(0.04, dt);
+        } else if (st.step && now - st.last > 150 && Math.abs(st.angle - snap(st.angle)) > 0.05) {
+          st.target = snap(st.angle); // settle a swipe on the nearest card
         } else if (!st.auto && !st.reduce && !st.paused && now - st.last > IDLE_MS) {
           st.auto = true;
+          st.stepAt = now;
+        } else if (st.auto && st.step) {
+          if (!st.paused && now - st.stepAt > STEP_MS) { st.target = snap(st.angle) + 360 / n; st.stepAt = now; }
         } else if (st.auto) {
           st.angle += SPIN * dt * (st.hover ? 0.3 : 1); // slows under the cursor so cards are easy to hit
         }
@@ -185,9 +197,9 @@ export default function HeroCover(p: Props) {
           onPointerCancel={up}
           onPointerEnter={() => { s.current.hover = true; }}
           onPointerLeave={() => { s.current.hover = false; }}
-          className="orbit-stage relative mt-4 h-[300px] sm:h-[400px] lg:h-[480px] select-none cursor-grab active:cursor-grabbing touch-pan-y"
+          className="orbit-stage relative mt-2 sm:mt-4 h-[260px] sm:h-[400px] lg:h-[480px] select-none cursor-grab active:cursor-grabbing touch-pan-y"
         >
-          <ul className="absolute left-1/2 top-[48%] w-0 h-0" aria-label="Projects">
+          <ul className="absolute left-1/2 top-[44%] sm:top-[48%] w-0 h-0" aria-label="Projects">
             {p.items.map((it, i) => {
               const sel = it.id === p.selectedId;
               const pos = place(i, n, 0, 460);
@@ -223,7 +235,7 @@ export default function HeroCover(p: Props) {
           </ul>
         </div>
 
-        <div className="mt-10 grid lg:grid-cols-[1.4fr_1fr] gap-6 lg:gap-12 items-end">
+        <div className="mt-6 sm:mt-10 grid lg:grid-cols-[1.4fr_1fr] gap-6 lg:gap-12 items-end">
           <div className="rise">
             <h1 className="font-serif text-[2.5rem] sm:text-5xl lg:text-[3.6rem] leading-[1.02] tracking-[-0.01em] text-balance">
               {p.title}

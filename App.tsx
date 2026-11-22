@@ -836,11 +836,11 @@ export default function App({ initialPath }: { initialPath?: string }) {
       <header data-page className={`sticky top-0 z-50 border-b backdrop-blur-md transition-colors ${
         'bg-canvas/90 border-ink/10'
       }`}>
-        <div className="max-w-[1180px] mx-auto px-6 md:px-10 h-[60px] flex items-center justify-between gap-6">
+        <div className="max-w-[1180px] mx-auto px-6 md:px-10 h-[60px] flex items-center justify-between gap-3 sm:gap-6">
           <a
             href="#top"
             onClick={scrollToSection('top')}
-            className="font-display text-[15px] font-medium tracking-wide hover:text-accent-gold transition-colors"
+            className="min-w-0 truncate font-display text-[15px] font-medium tracking-wide hover:text-accent-gold transition-colors"
           >
             Jason Benjamin
           </a>
@@ -869,10 +869,10 @@ export default function App({ initialPath }: { initialPath?: string }) {
             </a>
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="shrink-0 flex items-center gap-2 sm:gap-2.5">
             <button
               onClick={switchLocale}
-              className={`h-[34px] px-3 rounded-full border text-xs font-semibold tracking-wider transition-[background-color,transform] active:scale-95 ${
+              className={`h-[34px] px-2.5 sm:px-3 whitespace-nowrap rounded-full border text-xs font-semibold tracking-wider transition-[background-color,transform] active:scale-95 ${
                 'border-ink/15 text-ink/80 hover:bg-ink/5'
               }`}
             >
@@ -890,7 +890,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
             <a
               href="mailto:jsn.benjamin@gmail.com"
               onClick={() => track('email_click', { from: 'header' })}
-              className="h-[34px] px-4 rounded-full bg-accent-fill text-[#14171d] font-bold text-xs tracking-wider inline-flex items-center hover:brightness-105 active:scale-95 transition-[filter,transform]"
+              className="h-[34px] px-3 sm:px-4 whitespace-nowrap rounded-full bg-accent-fill text-[#14171d] font-bold text-xs tracking-wider inline-flex items-center hover:brightness-105 active:scale-95 transition-[filter,transform]"
             >
               {L.emailBtn}
             </a>
@@ -999,7 +999,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
               <div key={idx} className="py-3.5 grid grid-cols-[88px_minmax(0,1fr)] sm:grid-cols-[110px_90px_minmax(0,1fr)] gap-x-4 sm:gap-x-6 items-baseline">
                 <span className="text-xs font-mono text-ink-3">{e.date}</span>
                 <span className="hidden sm:inline text-[11px] font-bold tracking-widest uppercase text-accent-gold">[{e.type}]</span>
-                <span className="text-sm md:text-[14.5px] font-medium truncate" title={locale === 'ko' ? e.descKo : e.descEn}>{locale === 'ko' ? e.titleKo : e.titleEn}</span>
+                <span className="text-sm md:text-[14.5px] font-medium line-clamp-2 md:line-clamp-1" title={locale === 'ko' ? e.descKo : e.descEn}>{locale === 'ko' ? e.titleKo : e.titleEn}</span>
               </div>
             ))}
           </div>
