@@ -80,73 +80,80 @@ export const RESUME_DATA = {
       },
       bullets: [
         {
-          tag: { en: "Voice Pipeline", ko: "음성 파이프라인" },
+          tag: { en: "Platform Revamp", ko: "플랫폼 개편" },
           text: {
-            en: "Moved live voice roleplay to a direct browser-to-OpenAI WebRTC connection (Realtime API, ephemeral tokens), taking the server out of the audio path.",
-            ko: "실시간 음성 롤플레이를 브라우저-OpenAI 직접 WebRTC 연결(Realtime API, 임시 토큰)로 전환해 서버를 음성 경로에서 제외함."
+            en: "Sole engineer: revamped the voice-testing platform end to end from a designer's Figma (live roleplay, gamified reports, training, dashboards, coaching), live in about 3 weeks.",
+            ko: "단독 엔지니어로 디자이너의 Figma 스펙을 바탕으로 기존 음성 테스트 플랫폼을 전면 개편함(실시간 롤플레이, 게이미피케이션 리포트, 직원 훈련, 매니저 대시보드, 코칭 레이어). 약 3주 만에 프로덕션에 배포함."
           }
         },
         {
-          tag: { en: "Platform Revamp", ko: "플랫폼 개선" },
+          tag: { en: "Voice Pipeline", ko: "음성 파이프라인" },
           text: {
-            en: "Sole engineer: revamped the existing voice-testing platform end to end, coaching layer included, and shipped it to production in about 3 weeks.",
-            ko: "단독 엔지니어로 기존 음성 테스트 플랫폼을 코칭 레이어까지 포함해 전면 개편하고 약 3주 만에 프로덕션에 배포함."
+            en: "Moved live voice roleplay to a direct browser-to-OpenAI WebRTC connection (Realtime API, ephemeral tokens), so the server never relays or stores candidate audio.",
+            ko: "실시간 음성 롤플레이를 브라우저-OpenAI 직접 WebRTC 연결(Realtime API, 임시 토큰)로 전환해 서버를 음성 경로에서 제외하고, 후보자 음성을 중계하거나 저장하지 않도록 함."
           }
         },
         {
           tag: { en: "Two-Step LLM Grading", ko: "2단계 LLM 채점" },
           text: {
-            en: "Split rubric grading into a scoring call and a feedback call written from the fixed scores, so feedback never contradicts the number.",
-            ko: "루브릭 채점을 점수 호출과, 확정된 점수를 바탕으로 쓰는 피드백 호출로 나눠 피드백이 점수와 어긋나지 않도록 함."
-          }
-        },
-        {
-          tag: { en: "Admin Console", ko: "어드민 콘솔" },
-          text: {
-            en: "Built a backoffice where non-engineers create personas, scenarios and scoring tiers without code; it now runs 8 scenarios across 3 difficulty tiers.",
-            ko: "비개발자가 코드 없이 페르소나, 시나리오, 채점 티어를 만드는 백오피스를 구축함. 현재 3개 난이도 티어에서 시나리오 8개를 운영함."
-          }
-        },
-        {
-          tag: { en: "Security", ko: "보안" },
-          text: {
-            en: "Ran three security audits on a system handling candidate PII: field-level encryption, token hardening, role checks, and a regression test across every controller.",
-            ko: "후보자 개인정보를 다루는 시스템에 3회 보안 감사를 수행함: 필드 단위 암호화, 토큰 강화, 권한 검사, 전체 컨트롤러 회귀 테스트."
-          }
-        },
-        {
-          tag: { en: "Performance", ko: "성능" },
-          text: {
-            en: "Profiled the app with Lighthouse and a custom read-only API benchmark; fixed an oversized login image and bloated list responses, so the first screen loads faster on phones.",
-            ko: "Lighthouse와 자체 제작한 읽기 전용 API 벤치마크로 앱을 분석하고, 과도하게 큰 로그인 이미지와 쓰지 않는 데이터가 가득한 목록 응답을 고쳐 휴대폰 첫 화면 로딩을 빠르게 함."
+            en: "Split rubric grading into a strict-JSON scoring call, with totals computed in code, and a feedback call written from those fixed scores, so feedback never contradicts the score.",
+            ko: "루브릭 채점을 엄격한 JSON 스키마 기반 점수 호출(총점은 코드로 계산)과, 확정된 점수를 바탕으로 쓰는 피드백 호출로 나눠 피드백이 점수와 어긋나지 않도록 함."
           }
         },
         {
           tag: { en: "AI Evaluation Testing", ko: "AI 평가 테스트" },
           text: {
             en: "Built a voice-latency benchmark and an LLM grading-consistency test that run the real pipeline on staging with synthetic speech, so no candidate data is used; replaced an unmeasured latency claim with a measured one and found that scores near a grade cutoff could flip, then proposed a fix.",
-            ko: "실제 파이프라인을 스테이징에서 합성 음성으로 돌리는 음성 지연 벤치마크와 LLM 채점 일관성 테스트를 구축해 후보자 데이터 없이 검증. 측정된 적 없던 지연 시간 문구를 실측값으로 바꾸고, 등급 경계 근처 점수는 등급이 바뀔 수 있음을 발견해 개선안을 제안함."
+            ko: "실제 파이프라인을 스테이징에서 합성 음성으로 돌리는 음성 지연 벤치마크와 LLM 채점 일관성 테스트를 구축해 후보자 데이터 없이 검증함. 측정된 적 없던 지연 시간 문구를 실측값으로 바꾸고, 등급 경계 근처 점수는 등급이 바뀔 수 있음을 발견해 개선안을 제안함."
           }
         },
         {
-          tag: { en: "Deployment", ko: "배포" },
+          tag: { en: "Mobile & Pilot Readiness", ko: "모바일 & 파일럿 준비" },
           text: {
-            en: "Set up arm64 staging beside amd64 production, with one CI/CD pipeline building both.",
-            ko: "amd64 프로덕션과 별도로 arm64 스테이징 환경을 구축하고, 하나의 CI/CD 파이프라인으로 두 환경 모두 빌드함."
+            en: "Ahead of the enterprise rollout, made the voice test work end to end on phones: phone layouts from sign-up to report, calls kept alive on mobile, recovery from mic loss, silence and double starts.",
+            ko: "기업 고객사 도입을 앞두고 음성 테스트를 휴대폰에서 처음부터 끝까지 동작하게 함: 등록부터 리포트까지 모바일 레이아웃, 모바일 통화 유지, 마이크 끊김·무음·동시 시작 복구."
           }
         },
         {
-          tag: { en: "Frontend", ko: "프론트엔드" },
+          tag: { en: "Test Automation", ko: "테스트 자동화" },
           text: {
-            en: "Rebuilt the frontend from a designer's Figma spec: live roleplay, gamified reports, staff training screens and a manager dashboard.",
-            ko: "디자이너의 Figma 스펙으로 프론트엔드를 재구축함: 실시간 롤플레이, 게이미피케이션 리포트, 직원 훈련 화면, 매니저 대시보드."
+            en: "Added CI end-to-end tests of the hiring flow and its edge cases, browser tests of the live voice call against stubbed AI servers, and a scheduled uptime check.",
+            ko: "채용 플로우와 엣지 케이스 E2E 테스트, AI 서버를 대체한 실시간 음성 통화 브라우저 테스트, 정기 가동 점검을 CI에 추가함."
           }
         },
         {
-          tag: { en: "Pilot Readiness", ko: "파일럿 준비" },
+          tag: { en: "Performance", ko: "성능" },
           text: {
-            en: "Ahead of the rollout with enterprise clients for employee sales-skills testing, opened candidate links to phones and hardened calls against mic loss and concurrent starts.",
-            ko: "기업 고객사의 직원 영업 역량 테스트 도입을 앞두고 지원자 링크를 휴대폰으로 확대하고, 마이크 끊김과 동시 시작에도 통화가 유지되도록 안정화함."
+            en: "Profiled the app with Lighthouse and a custom read-only API benchmark; shrank an oversized login image and stripped unused prompts from list responses for a faster phone first load.",
+            ko: "Lighthouse와 자체 제작한 읽기 전용 API 벤치마크로 앱을 분석하고, 과도하게 큰 로그인 이미지를 재인코딩하고 목록 응답에서 쓰지 않는 프롬프트를 제거해 휴대폰 첫 화면 로딩을 빠르게 함."
+          }
+        },
+        {
+          tag: { en: "Security", ko: "보안" },
+          text: {
+            en: "Ran three security audits on a system handling candidate PII: field-level AES-256-GCM encryption, token hardening, role checks, and a regression test across every controller.",
+            ko: "후보자 개인정보를 다루는 시스템에 3회 보안 감사를 수행함: 필드 단위 AES-256-GCM 암호화, 토큰 강화, 권한 검사, 전체 컨트롤러 회귀 테스트."
+          }
+        },
+        {
+          tag: { en: "Admin Console", ko: "어드민 콘솔" },
+          text: {
+            en: "Built a backoffice where non-engineers create personas, scenarios and scoring tiers without code; it now runs 8 scenarios across 3 difficulty tiers. Later cut its navigation from 10 items to 6.",
+            ko: "비개발자가 코드 없이 페르소나, 시나리오, 채점 티어를 만드는 백오피스를 구축함. 현재 3개 난이도 티어에서 시나리오 8개를 운영함. 이후 메뉴를 10개에서 6개로 줄임."
+          }
+        },
+        {
+          tag: { en: "Launch & Feedback Loop", ko: "출시 & 피드백 루프" },
+          text: {
+            en: "Built the product landing page from Figma (mobile-first, WebP assets, accessibility fixes, GA4 trial tracking) and a feedback-campaign system with capped tester links and end-of-test surveys.",
+            ko: "Figma를 바탕으로 제품 랜딩 페이지를 구축하고(모바일 우선, WebP 이미지, 접근성 개선, GA4 체험 클릭 추적), 인원 제한이 있는 테스터 링크를 발급하고 모든 테스트 종료 시 설문을 받는 피드백 캠페인 시스템을 만듦."
+          }
+        },
+        {
+          tag: { en: "Deployment & Handover", ko: "배포 & 인수인계" },
+          text: {
+            en: "Set up arm64 staging beside amd64 production on one CI/CD pipeline; wrote architecture, decision and runbook docs.",
+            ko: "amd64 프로덕션과 별도로 arm64 스테이징을 구축해 하나의 CI/CD 파이프라인으로 두 환경을 빌드하고, 다른 엔지니어가 운영할 수 있도록 아키텍처·의사결정·런북 문서를 작성함."
           }
         }
       ]

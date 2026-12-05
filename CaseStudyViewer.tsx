@@ -1051,6 +1051,7 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
                   </div>
 
                   {/* PROMPT ENGINEERING */}
+                  {projectData.promptEngineering && (
                   <div className="space-y-6">
                     <h3 className="text-xl md:text-3xl font-serif tracking-tight border-b pb-4 text-pretty">
                       {t.promptOrchestration}
@@ -1072,6 +1073,7 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
 
                     </div>
                   </div>
+                  )}
 
                 </div>
               </div>

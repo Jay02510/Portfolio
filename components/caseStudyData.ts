@@ -179,6 +179,8 @@ function scoreAssessment(answers) {
       "Managers see completion and scores for the company, each team and each person.",
       "Candidates take a scored call from a magic link, with no account, after giving consent.",
       "Calls run on phones and recover from mic loss, silence and double starts.",
+      "CI runs end-to-end tests of the hiring flow and browser tests of the live voice call against stubbed AI servers, and a scheduled check watches uptime.",
+      "A mobile-first landing page built from Figma, with GA4 trial tracking, and a feedback-campaign system with capped tester links and end-of-test surveys.",
       "Non-engineers manage personas, scenarios, rubrics and difficulty in an admin backoffice.",
       "VOISOR, a chat coach, answers follow-up questions about a report. The whole interface is in Korean and English."
     ],
@@ -255,41 +257,6 @@ function scoreAssessment(answers) {
         "If evaluation can't finish, the fallback report says so plainly.",
         "Deployed in containers behind HTTPS."
       ]
-    },
-    promptEngineering: {
-      logic: `Call A — scoring (strict JSON schema, temperature 0.2)
-  - one result per rubric code, copied exactly
-  - key quotes picked by transcript line index, never retyped
-
-Call B — feedback
-  - receives Call A's final scores as fixed input
-  - writes summary, coaching and onboarding plan from them`,
-      schema: `{
-  "name": "evaluation_scoring",
-  "strict": true,
-  "schema": {
-    "type": "object",
-    "properties": {
-      "rubricResults": {
-        "type": "array",
-        "items": {
-          "type": "object",
-          "properties": {
-            "code": { "type": "string" },
-            "stepIndex": { "type": "integer" },
-            "rationale": { "type": "string" }
-          }
-        }
-      },
-      "callFlowPhases": { "type": "array" },
-      "keyQuotes": {
-        "type": "array",
-        "items": { "properties": { "candidateIndex": { "type": "integer" } } }
-      }
-    },
-    "required": ["rubricResults", "callFlowPhases", "keyQuotes"]
-  }
-}`,
     },
     impact: {
       value: [
@@ -1796,6 +1763,8 @@ function scoreAssessment(answers) {
       "회사·팀·개인별 완료율과 점수를 한눈에 보는 매니저 대시보드",
       "지원자는 동의 절차 후 계정 없이 매직링크로 채점 통화에 참여",
       "휴대폰에서도 통화 가능, 마이크 끊김·무음·중복 시작에도 통화 유지",
+      "CI에서 채용 플로우 E2E 테스트와 AI 서버를 대체한 실시간 음성 통화 브라우저 테스트 실행, 정기 가동 점검",
+      "Figma로 만든 모바일 우선 랜딩 페이지(GA4 체험 클릭 추적)와 인원 제한 테스터 링크·종료 설문을 갖춘 피드백 캠페인 시스템",
       "개발자가 아니어도 페르소나, 시나리오, 루브릭, 난이도를 관리하는 어드민",
       "리포트 내용을 더 물어볼 수 있는 채팅 코치 VOISOR, 한국어·영어 전체 지원"
     ],
@@ -1872,41 +1841,6 @@ function scoreAssessment(answers) {
         "평가를 끝내지 못하면 대체 리포트임을 분명히 표시",
         "HTTPS 뒤에서 컨테이너로 배포"
       ]
-    },
-    promptEngineering: {
-      logic: `호출 A — 채점 (엄격한 JSON 스키마, temperature 0.2)
-  - 루브릭 코드마다 결과 하나, 코드는 그대로 복사
-  - 핵심 인용은 대화록 줄 번호로 선택, 직접 다시 쓰지 않음
-
-호출 B — 피드백
-  - 호출 A의 최종 점수를 고정 입력으로 받음
-  - 그 점수로 요약, 코칭, 온보딩 계획 작성`,
-      schema: `{
-  "name": "evaluation_scoring",
-  "strict": true,
-  "schema": {
-    "type": "object",
-    "properties": {
-      "rubricResults": {
-        "type": "array",
-        "items": {
-          "type": "object",
-          "properties": {
-            "code": { "type": "string" },
-            "stepIndex": { "type": "integer" },
-            "rationale": { "type": "string" }
-          }
-        }
-      },
-      "callFlowPhases": { "type": "array" },
-      "keyQuotes": {
-        "type": "array",
-        "items": { "properties": { "candidateIndex": { "type": "integer" } } }
-      }
-    },
-    "required": ["rubricResults", "callFlowPhases", "keyQuotes"]
-  }
-}`,
     },
     impact: {
       value: [

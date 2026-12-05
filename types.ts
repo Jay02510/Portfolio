@@ -63,7 +63,7 @@ export interface CaseStudyType {
   architecture: {
     guardrails: string[];
   };
-  promptEngineering: {
+  promptEngineering?: {
     logic: string;
     schema: string;
   };
