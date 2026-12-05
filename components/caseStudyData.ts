@@ -411,7 +411,7 @@ Call B — feedback
       },
       {
         "label": "Decisions logged",
-        "value": "26",
+        "value": "35+",
         "detail": "Each with the alternative and the trade-off"
       }
     ],
@@ -559,7 +559,7 @@ Call B — feedback
         "The harder photo set exposed two production bugs (crossed-out answers misread, a rare runaway-output loop), both fixed and re-verified; voice logs filled correctly in 6 English accents (60/60 recordings), and an LLM-judge check cut invented details in parent notes.",
         "Aims to cut teachers' weekly grading and reporting work; to be measured in the Chekki Schools pilot rather than estimated.",
         "Chekki AI is live on the App Store and Google Play; Chekki Schools is in final testing ahead of a two-school pilot.",
-        "Maintained 26 logged architectural/product trade-offs with rigorous scope discipline.",
+        "Maintained 35+ logged architectural/product trade-offs with rigorous scope discipline.",
         "Marketing site on mobile, Lighthouse median of 3 runs before and after: home performance 71 → 95 and LCP 5.95s → 2.53s; English home 80 → 97. Desktop performance 100 and accessibility 100 on the marketing pages, with zero layout shift."
       ],
       security: [
@@ -2028,7 +2028,7 @@ function scoreAssessment(answers) {
       },
       {
         "label": "기록한 의사결정",
-        "value": "26건",
+        "value": "35건 이상",
         "detail": "검토한 대안과 감수한 점까지 함께 기록"
       }
     ],
@@ -2176,7 +2176,7 @@ function scoreAssessment(answers) {
         "어려운 사진 세트로 프로덕션 버그 2건(지운 답 오인식, 드문 무한 출력 루프)을 찾아 수정·재검증; 음성 일지는 6개 영어 억양에서 모두 정확히 입력(60/60), LLM 판정 검사로 학부모 메모의 지어낸 내용을 줄임.",
         "교사의 주간 채점·리포팅 업무를 줄이는 것이 목표이며, 추정치가 아닌 Chekki Schools 파일럿에서 측정할 예정.",
         "Chekki AI는 App Store와 Google Play에 출시되어 있고, Chekki Schools는 2개 학교 파일럿을 앞두고 최종 테스트 중.",
-        "26개 아키텍처/프로덕트 의사결정 로그와 엄격한 스코프 관리 체계 유지.",
+        "35개 이상의 아키텍처/프로덕트 의사결정 로그와 엄격한 스코프 관리 체계 유지.",
         "마케팅 사이트 모바일 Lighthouse 전후 측정(3회 중앙값): 홈 성능 71 → 95, LCP 5.95초 → 2.53초, 영어 홈 80 → 97. 마케팅 페이지 데스크톱 성능 100점, 접근성 100점, 레이아웃 이동 0."
       ],
       security: [

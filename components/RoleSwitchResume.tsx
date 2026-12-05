@@ -172,22 +172,22 @@ export const RESUME_DATA = {
         {
           tag: { en: "Core Loop", ko: "핵심 루프" },
           text: {
-            en: "Designed a parent → teacher → director loop: parents scan homework and get bilingual grading in seconds, and mistakes roll up to a class view for the teacher.",
-            ko: "학부모 → 교사 → 원장 루프 설계: 학부모가 숙제를 스캔하면 몇 초 만에 이중언어 채점을 받고, 오답은 교사의 학급 뷰로 모입니다."
+            en: "Designed a parent → teacher → director loop: parents scan homework and get bilingual grading, and mistakes roll up to a class view for the teacher.",
+            ko: "학부모 → 교사 → 원장 루프 설계: 학부모가 숙제를 스캔하면 이중언어 채점을 받고, 오답은 교사의 학급 뷰로 모입니다."
           }
         },
         {
           tag: { en: "Grounded Grading", ko: "정답지 기반 채점" },
           text: {
-            en: "Built Gemini vision grading that checks every answer against the teacher's uploaded answer key instead of the model's own guess.",
-            ko: "모델의 추측이 아니라 교사가 올린 정답지와 모든 답을 대조하는 Gemini 비전 채점 구축."
+            en: "Built Gemini vision grading that checks every answer against the teacher's uploaded answer key instead of the model's own guess. In our evals on 105 synthetic pages (35 tilted, shadowed or crossed out), it caught 98–100% of mistakes and marked at most 2 of 226 right answers wrong in any run.",
+            ko: "모델의 추측이 아니라 교사가 올린 정답지와 모든 답을 대조하는 Gemini 비전 채점 구축. 합성 학습지 105장(35장은 기울어짐·그림자·취소선 포함) 자체 평가에서 오답의 98–100%를 잡고, 어떤 회차에서도 정답 226개 중 오답 처리는 2개 이하."
           }
         },
         {
           tag: { en: "Chekki Schools (in final testing)", ko: "Chekki Schools (최종 테스트 중)" },
           text: {
-            en: "Foreign teachers record one voice note per class; it becomes a Korean parent report that a Korean teacher reviews before families receive it. Two-school pilot planned.",
-            ko: "원어민 교사가 수업마다 음성 메모 하나를 남기면 한국어 학부모 리포트가 되고, 한국인 교사가 검토한 뒤 가정에 전달됩니다. 2개 학교 파일럿 예정."
+            en: "Foreign teachers record one voice note per class; it becomes a Korean parent report that a Korean teacher reviews before families receive it; in our tests, voice notes in 6 English accents filled every log correctly (60/60). Two-school pilot planned.",
+            ko: "원어민 교사가 수업마다 음성 메모 하나를 남기면 한국어 학부모 리포트가 되고, 한국인 교사가 검토한 뒤 가정에 전달됩니다. 자체 테스트에서 6가지 영어 억양의 음성 메모 60개 모두 정확히 기록. 2개 학교 파일럿 예정."
           }
         },
         {
@@ -207,8 +207,8 @@ export const RESUME_DATA = {
         {
           tag: { en: "Product Decisions", ko: "프로덕트 의사결정" },
           text: {
-            en: "Kept a 24-entry decision log, including cutting five scope-creep features and a feed filled with placeholder posts.",
-            ko: "24건의 의사결정 로그 관리: 불필요한 기능 5개와 임시 게시물로 채워진 피드 삭제 포함."
+            en: "Kept a decision log of 35+ entries, including cutting five scope-creep features and a feed filled with placeholder posts.",
+            ko: "35건 이상의 의사결정 로그 관리: 불필요한 기능 5개와 임시 게시물로 채워진 피드 삭제 포함."
           }
         },
         {
@@ -342,6 +342,16 @@ export const RESUME_DATA = {
           }
         }
       ]
+    },
+    {
+      title: { en: "Hagwon AI Readiness Index", ko: "Hagwon AI Readiness Index" },
+      company: { en: "Live lead-gen tool", ko: "운영 중인 리드 생성 도구" },
+      period: { en: "Sep 2026", ko: "2026년 9월" },
+      sub: {
+        en: "Bilingual 17-question quiz that scores academies on 7 areas and emails a report · Next.js, Firestore, Resend",
+        ko: "학원을 7개 영역으로 진단하는 17문항 한/영 퀴즈. 이메일 리포트와 리드 알림 · Next.js, Firestore, Resend"
+      },
+      bullets: [] as { tag: { en: string; ko: string }; text: { en: string; ko: string } }[]
     }
   ],
   education: [

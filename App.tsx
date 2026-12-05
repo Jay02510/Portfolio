@@ -126,12 +126,12 @@ const FACTS = {
   en: [
     { n: 10, suffix: "+", label: "years in Korean classrooms" },
     { n: 6, suffix: "", label: "AI products built solo" },
-    { n: 26, suffix: "", label: "product decisions logged" }
+    { n: 35, suffix: "+", label: "product decisions logged" }
   ],
   ko: [
     { n: 10, suffix: "+", label: "년 한국 교실 경력" },
     { n: 6, suffix: "", label: "개 AI 제품 단독 개발" },
-    { n: 26, suffix: "", label: "건 제품 의사결정 기록" }
+    { n: 35, suffix: "+", label: "건 제품 의사결정 기록" }
   ]
 };
 
@@ -181,12 +181,12 @@ const TEXTBOOK: Record<'en' | 'ko', FeaturedProject> = {
 
 const ROLE_COLS = {
   en: [
-    { head: "Product", line: "PRDs, LLM-judge evaluation and a 26-entry decision log." },
+    { head: "Product", line: "PRDs, LLM-judge evaluation and a decision log of 35+ entries." },
     { head: "Engineering", line: "Realtime voice, NestJS and React services, deployed on AWS." },
     { head: "Claim discipline", line: "Every number tagged measured, estimated or target. NDA details stay private." }
   ],
   ko: [
-    { head: "프로덕트", line: "PRD, LLM 평가 설계, 26건의 의사결정 로그." },
+    { head: "프로덕트", line: "PRD, LLM 평가 설계, 35건 이상의 의사결정 로그." },
     { head: "엔지니어링", line: "실시간 음성, NestJS·React 서비스, AWS 배포." },
     { head: "주장 원칙", line: "모든 수치는 측정·추정·목표로 구분합니다. NDA 정보는 공개하지 않습니다." }
   ]
@@ -232,7 +232,7 @@ const FEATURED_PROJECTS: Record<'en' | 'ko', FeaturedProject[]> = {
     {
       id: "chekki",
       context: "Independent · Chekki AI",
-      status: "Live · pilot",
+      status: "Live",
       image: "/video/chekki-loop-poster.webp",
       video: "/video/chekki-loop.mp4",
       proof: "98–100% of mistakes caught in grading evals on 105 synthetic pages",
@@ -348,7 +348,7 @@ const FEATURED_PROJECTS: Record<'en' | 'ko', FeaturedProject[]> = {
     {
       id: "chekki",
       context: "독립 개발 · Chekki AI",
-      status: "라이브 · 파일럿",
+      status: "라이브",
       image: "/video/chekki-loop-poster.webp",
       video: "/video/chekki-loop.mp4",
       proof: "채점 평가에서 오답 98–100% 검출 (합성 페이지 105장)",
