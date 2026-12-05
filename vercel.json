@@ -1,6 +1,9 @@
 {
   "version": 2,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "jason-portfolio-live.vercel.app" }], "destination": "https://www.jason-portfolio.com/:path*", "statusCode": 301 }
+  ],
   "rewrites": [
     {
       "source": "/api/(.*)",
