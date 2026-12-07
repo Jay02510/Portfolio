@@ -25,8 +25,8 @@ export const RESUME_DATA = {
     }
   },
   profile: {
-    en: "AI product engineer: turns problems Korean teachers and parents describe into AI products, from the first interview to the App Store. 10+ years in Korean English academies and three AI products and tools built solo; Chekki AI is live on the App Store and Google Play, and Chekki Schools is in final testing.\n\nAt VODABI, builds the frontend, backend and database of VODATalk, a voice-AI sales training platform rolling out to enterprise clients. Works daily in English and Korean.",
-    ko: "한국 교사와 학부모가 말하는 문제를 첫 인터뷰부터 앱 출시까지 AI 제품으로 만드는 AI 프로덕트 엔지니어. 한국 영어 학원에서 10년 넘게 가르쳤고 AI 제품과 도구 3개를 혼자 만듦. Chekki AI는 App Store와 Google Play에 출시했고, Chekki Schools는 최종 테스트 중.\n\nVODABI에서 기업 고객사로 도입이 확대되고 있는 음성 AI 영업 훈련 플랫폼의 프론트엔드, 백엔드, 데이터베이스를 개발함. 매일 한국어와 영어로 일함."
+    en: "AI product engineer: turns problems Korean teachers and parents describe into AI products, from the first interview to the App Store. 10+ years in Korean English academies and six AI products and tools built; Chekki AI is live on the App Store and Google Play, and Chekki Schools is in final testing.\n\nAt VODABI, builds the frontend, backend and database of VODATalk, a voice-AI sales training platform rolling out to enterprise clients. Works daily in English and Korean.",
+    ko: "한국 교사와 학부모가 말하는 문제를 첫 인터뷰부터 앱 출시까지 AI 제품으로 만드는 AI 프로덕트 엔지니어. 한국 영어 학원에서 10년 넘게 가르쳤고 AI 제품과 도구 6개를 만듦. Chekki AI는 App Store와 Google Play에 출시했고, Chekki Schools는 최종 테스트 중.\n\nVODABI에서 기업 고객사로 도입이 확대되고 있는 음성 AI 영업 훈련 플랫폼의 프론트엔드, 백엔드, 데이터베이스를 개발함. 매일 한국어와 영어로 일함."
   },
   skills: {
     aiVoice: {

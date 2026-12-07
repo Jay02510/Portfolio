@@ -125,12 +125,12 @@ const COPY = {
 const FACTS = {
   en: [
     { n: 10, suffix: "+", label: "years in Korean classrooms" },
-    { n: 3, suffix: "", label: "AI products and tools built solo" },
+    { n: 6, suffix: "", label: "AI products and tools built" },
     { n: 35, suffix: "+", label: "product decisions logged" }
   ],
   ko: [
     { n: 10, suffix: "+", label: "년 한국 교실 경력" },
-    { n: 3, suffix: "", label: "개 AI 제품·도구 단독 개발" },
+    { n: 6, suffix: "", label: "개 AI 제품·도구 개발" },
     { n: 35, suffix: "+", label: "건 제품 의사결정 기록" }
   ]
 };

@@ -67,8 +67,8 @@ function caseJsonLd(id: string, study: CaseStudyType, url: string, locale: strin
 
 export function pages() {
   const home = {
-    en: { title: 'Jason Benjamin — AI Product Engineer', description: 'Full-stack engineer shipping production LLM apps. Sole developer of a voice-AI sales training platform at VodaBi; three AI products and tools built solo.' },
-    ko: { title: 'Jason Benjamin — AI 프로덕트 엔지니어', description: '한국 교사와 학부모를 위한 AI 제품을 설계하고 개발하는 AI 프로덕트 엔지니어. 한국 영어 학원 10년 이상, AI 제품과 도구 3개 단독 개발.' },
+    en: { title: 'Jason Benjamin — AI Product Engineer', description: 'Full-stack engineer shipping production LLM apps. Sole developer of a voice-AI sales training platform at VodaBi; six AI products and tools built.' },
+    ko: { title: 'Jason Benjamin — AI 프로덕트 엔지니어', description: '한국 교사와 학부모를 위한 AI 제품을 설계하고 개발하는 AI 프로덕트 엔지니어. 한국 영어 학원 10년 이상, AI 제품과 도구 6개를 개발.' },
   };
   return (['en', 'ko'] as const).flatMap(locale => [
     {
