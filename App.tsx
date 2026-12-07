@@ -125,12 +125,12 @@ const COPY = {
 const FACTS = {
   en: [
     { n: 10, suffix: "+", label: "years in Korean classrooms" },
-    { n: 6, suffix: "", label: "AI products built solo" },
+    { n: 3, suffix: "", label: "AI products and tools built solo" },
     { n: 35, suffix: "+", label: "product decisions logged" }
   ],
   ko: [
     { n: 10, suffix: "+", label: "년 한국 교실 경력" },
-    { n: 6, suffix: "", label: "개 AI 제품 단독 개발" },
+    { n: 3, suffix: "", label: "개 AI 제품·도구 단독 개발" },
     { n: 35, suffix: "+", label: "건 제품 의사결정 기록" }
   ]
 };
@@ -142,6 +142,7 @@ const ORBIT_META: Record<string, { en: string; ko: string; thumb: string; blurb:
   vodabi: { en: "VODATalk", ko: "보다톡", thumb: "/screenshots/vodabi/call-flow.svg", blurb: { en: "Voice-AI sales training and scoring", ko: "음성 AI 세일즈 훈련·평가" } },
   chekki: { en: "Chekki AI", ko: "채키 AI", thumb: "/orbit/chekki.webp", blurb: { en: "AI homework grading for English academies", ko: "영어학원 AI 숙제 채점" } },
   "seoul-commute": { en: "Seoul Commute MCP", ko: "서울 출퇴근 MCP", thumb: "/orbit/seoul-commute.webp", blurb: { en: "Live Seoul transit data for AI assistants", ko: "AI 비서용 서울 실시간 교통 데이터" } },
+  citewell: { en: "Citewell", ko: "Citewell", thumb: "/orbit/citewell.webp", blurb: { en: "AI-visibility audits and listing fixes for dentists", ko: "미국 치과를 위한 AI 검색 가시성 점검·수정" } },
   "chekki-english-1": { en: "Chekki English 1", ko: "채키 영어 1", thumb: "/orbit/textbook.webp", blurb: { en: "Reading workbook for ages 4–7", ko: "만 4–7세 영어 읽기 워크북" } },
   "chekki-teacher": { en: "Chekki Schools", ko: "채키 스쿨즈", thumb: "/screenshots/chekki-schools/02-director-dashboard-720.webp", blurb: { en: "Academy CRM for directors and teachers", ko: "원장·강사용 학원 CRM" } },
   "hagwon-readiness": { en: "AI Readiness Index", ko: "학원 AI 준비도 지표", thumb: "/orbit/hagwon-readiness.webp", blurb: { en: "AI readiness quiz for academies", ko: "학원 AI 준비도 진단 퀴즈" } },
@@ -176,6 +177,34 @@ const TEXTBOOK: Record<'en' | 'ko', FeaturedProject> = {
     stack: ["커리큘럼 설계", "QR 음원 385개", "목소리 4가지 · 속도 2단계", "3문항 수준 진단", "A4 PDF"],
     image: "/orbit/textbook.webp",
     liveUrl: "https://www.chekkiai.com/books/english-1"
+  }
+};
+
+// A live service site. No case study: there are no client results to report.
+const CITEWELL: Record<'en' | 'ko', FeaturedProject> = {
+  en: {
+    id: "citewell",
+    context: "Independent · Citewell",
+    status: "Live",
+    title: "AI search visibility audits for dental practices",
+    problem: "When a patient asks ChatGPT or Google's AI Overview for a dentist, the answer depends on the public facts those tools can read. Citewell checks a practice's schema, hours, phone and Google, Bing and Apple listings, then hands over the fixes so those details agree. Work is priced once, not as a monthly retainer.",
+    owned: [],
+    decisions: [],
+    stack: ["Static HTML", "Cloudflare Pages", "Pages Function"],
+    image: "/orbit/citewell.webp",
+    liveUrl: "https://citewellai.com"
+  },
+  ko: {
+    id: "citewell",
+    context: "독립 · Citewell",
+    status: "라이브",
+    title: "미국 치과 병원을 위한 AI 검색 가시성 점검과 리스팅 수정",
+    problem: "환자가 ChatGPT나 구글 AI 개요에 근처 치과를 물으면, 그 답은 공개된 정보에 달려 있습니다. Citewell은 병원의 스키마, 영업시간, 전화번호, 그리고 Google·Bing·Apple 리스팅을 점검한 뒤, 정보가 서로 맞게 고치는 방법을 전달합니다. 매달 결제하는 방식이 아니라 한 번 비용을 내는 구조입니다.",
+    owned: [],
+    decisions: [],
+    stack: ["정적 HTML", "Cloudflare Pages", "Pages Function"],
+    image: "/orbit/citewell.webp",
+    liveUrl: "https://citewellai.com"
   }
 };
 
@@ -525,6 +554,14 @@ const SHIPPED_PROJECTS: Record<'en' | 'ko', ShippedProject[]> = {
 
 const LOG: LogEntry[] = [
   {
+    date: "2026-12-07",
+    type: "launch",
+    titleEn: "Citewell: AI search visibility audits for US dental practices",
+    titleKo: "Citewell: 미국 치과를 위한 AI 검색 가시성 점검",
+    descEn: "Launched Citewell (citewellai.com), a one-time AI search visibility audit and listings-fix service for US dental practices. It checks schema, hours, phone and Google, Bing and Apple listings, then hands over the fixes so those details agree. Priced once, not as a monthly retainer.",
+    descKo: "미국 치과를 위한 1회성 AI 검색 가시성 점검·리스팅 수정 서비스 Citewell(citewellai.com)을 공개했습니다. 스키마, 영업시간, 전화번호, Google·Bing·Apple 리스팅을 점검한 뒤, 정보가 서로 맞게 고치는 방법을 전달합니다. 매달 결제하는 방식이 아니라 한 번 비용을 내는 구조입니다."
+  },
+  {
     date: "2026-11-17",
     type: "feature",
     titleEn: "Seoul Commute MCP: live transit and weather tools for AI assistants",
@@ -767,6 +804,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
   // One list drives the orbit, the detail card and the project index.
   const projects = useMemo<FeaturedProject[]>(() => [
     ...FEATURED_PROJECTS[locale],
+    CITEWELL[locale],
     TEXTBOOK[locale],
     ...SHIPPED_PROJECTS[locale].map(sp => ({
       id: sp.caseStudyId,

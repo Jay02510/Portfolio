@@ -2,7 +2,7 @@
 
 Source for [jason-portfolio.com](https://www.jason-portfolio.com/).
 
-I build AI products for Korean English academies, taking them from the first teacher interview to the App Store. I have 10+ years in Korean classrooms and have built six AI products solo. At VodaBi I build the frontend, backend and database of a voice-AI sales training platform.
+I build AI products for Korean English academies, taking them from the first teacher interview to the App Store. I have 10+ years in Korean classrooms and have built three AI products and tools solo. At VodaBi I build the frontend, backend and database of a voice-AI sales training platform.
 
 ## Selected work
 
