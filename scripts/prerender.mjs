@@ -75,7 +75,7 @@ ${list.map(page => {
   const en = list.filter(p => p.locale === 'en');
   const llms = `# Jason Benjamin — AI Product Engineer
 
-> AI product engineer in South Korea, open to remote. 10+ years in Korean English academies, six AI products and tools built, and the frontend, backend and database of a voice-AI sales training platform (VODATalk) at VODABI. Looking for AI PM, product engineer or hybrid roles on 0→1 teams.
+> AI product engineer in South Korea, open to remote. 10+ years in Korean English academies, seven AI products and tools built, and the frontend, backend and database of a voice-AI sales training platform (VODATalk) at VODABI. Looking for AI PM, product engineer or hybrid roles on 0→1 teams.
 
 - Email: jsn.benjamin@gmail.com
 - LinkedIn: https://www.linkedin.com/in/jason-benjamin/
