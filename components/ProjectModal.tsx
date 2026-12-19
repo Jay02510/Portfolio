@@ -3,6 +3,7 @@ import { ExternalLinkIcon, XIcon } from './Icons.tsx';
 import type { FeaturedProject } from '../App.tsx';
 
 // Muted loop that only plays while the dialog is open; stays on its poster for reduced motion.
+// Native controls give it the pause button that looping video needs.
 function LoopVideo({ src, poster, label }: { src: string; poster?: string; label: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
@@ -12,7 +13,7 @@ function LoopVideo({ src, poster, label }: { src: string; poster?: string; label
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {});
     return () => v.pause();
   }, [src]);
-  return <video ref={ref} src={src} poster={poster} muted loop playsInline preload="none" aria-label={label} className="w-full h-full object-contain" />;
+  return <video ref={ref} src={src} poster={poster} muted loop controls playsInline preload="none" aria-label={label} className="w-full h-full object-contain" />;
 }
 
 interface Props {
@@ -39,7 +40,7 @@ export default function ProjectModal({ project, name, open, locale, position, ca
   const muted = 'text-ink-3';
   const sec = 'text-ink-2';
   const line = 'border-ink/10';
-  const ghost = `h-9 w-9 rounded-full border inline-flex items-center justify-center transition-colors ${
+  const ghost = `h-11 w-11 rounded-full border inline-flex items-center justify-center transition-colors ${
     'border-ink/15 text-ink/80 hover:bg-ink/10'
   }`;
   const en = locale === 'en';

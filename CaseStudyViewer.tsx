@@ -67,7 +67,8 @@ const uiTranslation = {
     decisionLabel: "Decision",
     alternativeLabel: "Alternative",
     whyLabel: "Why",
-    tradeoffLabel: "Trade-off"
+    tradeoffLabel: "Trade-off",
+    imageFailed: "This screenshot didn't load. Refresh the page to try again."
   },
   ko: {
     backToPortfolio: "← 돌아가기",
@@ -118,11 +119,18 @@ const uiTranslation = {
     decisionLabel: "결정",
     alternativeLabel: "검토한 대안",
     whyLabel: "이유",
-    tradeoffLabel: "감수한 점"
+    tradeoffLabel: "감수한 점",
+    imageFailed: "스크린샷을 불러오지 못했습니다. 페이지를 새로고침해 주세요."
   }
 };
 
 const SOLUTION_SHOWN = 5;
+// Ref for the lightbox <dialog>: the browser traps focus and gives it back on close.
+const showModal = (el: HTMLDialogElement | null) => {
+  if (!el) return;
+  el.showModal();
+  return () => el.close();
+};
 const isFileVideo = (u?: string) => !!u && /\.(mp4|webm)$/i.test(u.split('?')[0]);
 
 
@@ -171,9 +179,10 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
     setTimeout(onClose, prefersReducedMotion ? 0 : 200);
   };
 
-  // Reset video player state when changing tab or project
   useEffect(() => {
-  }, [projectId, proofOfWorkTab]);
+    const title = (locale === 'ko' ? studyDataKo : studyDataEn)[projectId]?.title;
+    if (title) document.title = `${title} | Jason Benjamin`;
+  }, [projectId, locale]);
 
   useEffect(() => {
     setActiveScreenshotIdx(0);
@@ -281,7 +290,7 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
     setIsBreakdownOpen(true);
     setTimeout(() => {
       if (contentRef.current) {
-        contentRef.current.scrollIntoView({ behavior: 'smooth' });
+        contentRef.current.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
       }
     }, 120);
   };
@@ -320,14 +329,14 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
       <div className={`sticky top-0 z-[210] flex items-center justify-between px-3.5 sm:px-6 py-3 sm:py-4 border-b backdrop-blur-xl bg-canvas/90 border-ink/10`}>
         <button
           onClick={handleClose}
-          className={`flex items-center gap-1.5 sm:gap-2 text-[13px] font-medium transition-colors active:scale-95 whitespace-nowrap shrink-0 text-ink-3 hover:text-ink`}
+          className={`min-h-[44px] flex items-center gap-1.5 sm:gap-2 text-[13px] font-medium transition-colors active:scale-95 whitespace-nowrap shrink-0 text-ink-3 hover:text-ink`}
         >
           {t.backToPortfolio}
         </button>
         {caseIds && onOpenCase && caseIds.includes(projectId) && (() => {
           const i = caseIds.indexOf(projectId), n = caseIds.length;
           const go = (d: number) => onOpenCase(caseIds[(i + d + n) % n]);
-          const btn = `w-8 h-8 rounded-full inline-flex items-center justify-center transition-colors hover:bg-ink/10 text-ink/70`;
+          const btn = `w-11 h-11 rounded-full inline-flex items-center justify-center transition-colors hover:bg-ink/10 text-ink/70`;
           return (
             <nav aria-label={locale === 'ko' ? '케이스 스터디 이동' : 'Case study pages'} className="flex items-center gap-1 text-xs font-mono">
               <button onClick={() => go(-1)} aria-label={locale === 'ko' ? '이전 케이스 스터디' : 'Previous case study'} className={btn}>←</button>
@@ -342,7 +351,7 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
               href={projectData.liveUrl} 
               target="_blank" 
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 h-9 px-4 rounded-full border border-accent-gold/30 text-xs font-semibold text-accent-gold transition-[background-color,transform] active:scale-95 hover:bg-accent-gold/10 whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-1.5 h-11 px-4 rounded-full border border-accent-gold/30 text-xs font-semibold text-accent-gold transition-[background-color,transform] active:scale-95 hover:bg-accent-gold/10 whitespace-nowrap"
             >
               {projectData.liveLabel ?? t.launchLive}
             </a>
@@ -350,7 +359,7 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
           {projectData.contactUrl && (
             <a 
               href={projectData.contactUrl} 
-              className="hidden sm:inline-flex items-center gap-1.5 h-9 px-4 rounded-full border border-accent-gold/30 text-xs font-semibold text-accent-gold transition-[background-color,transform] active:scale-95 hover:bg-accent-gold/10 whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-1.5 h-11 px-4 rounded-full border border-accent-gold/30 text-xs font-semibold text-accent-gold transition-[background-color,transform] active:scale-95 hover:bg-accent-gold/10 whitespace-nowrap"
             >
               {locale === 'en' ? "Ask to try it ↗" : "체험 문의 ↗"}
             </a>
@@ -360,7 +369,7 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
               href={projectData.storeUrl} 
               target="_blank" 
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 h-9 px-4 rounded-full border border-accent-gold/30 text-xs font-semibold text-accent-gold transition-[background-color,transform] active:scale-95 hover:bg-accent-gold/10 whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-1.5 h-11 px-4 rounded-full border border-accent-gold/30 text-xs font-semibold text-accent-gold transition-[background-color,transform] active:scale-95 hover:bg-accent-gold/10 whitespace-nowrap"
             >
               {t.storeLink}
             </a>
@@ -368,7 +377,7 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
           <button
             onClick={handleClose}
             aria-label={locale === 'ko' ? "케이스 스터디 닫기" : "Close case study"}
-            className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-colors active:scale-95 shrink-0 bg-ink/5 hover:bg-ink/10 text-ink`}
+            className={`w-11 h-11 rounded-full flex items-center justify-center transition-colors active:scale-95 shrink-0 bg-ink/5 hover:bg-ink/10 text-ink`}
           >
             <XIcon className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
@@ -463,7 +472,7 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
                 {stat.label}
               </div>
               {stat.detail && (
-                <p className="text-xs leading-relaxed text-ink-3">
+                <p className="text-[13px] leading-relaxed text-ink-3">
                   {stat.detail}
                 </p>
               )}
@@ -577,14 +586,7 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                         </svg>
                       </div>
-                      <span className="text-[11px] font-bold tracking-[0.15em] text-white uppercase font-mono block">
-                        {locale === 'en' ? "Interactive Slide Preview" : "데모 슬라이드"}
-                      </span>
-                      <span className="mt-2 text-[11px] text-white/50 block font-sans leading-relaxed max-w-[280px]">
-                        {locale === 'en' 
-                          ? "We are rendering the slider. Click 'Expand View' below to zoom, or open the direct gateway link under the section headers." 
-                          : "데모 슬라이드가 안전하게 구성되었습니다. 원격 보안 등으로 이미지가 가려진 경우 우측 하단의 돋보기 버튼을 통해 확대 감상해 주세요."}
-                      </span>
+                      <span className="text-sm text-white/80 leading-relaxed">{t.imageFailed}</span>
                     </div>
                   ) : (
                     <img 
@@ -613,8 +615,8 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
                 {/* Left Arrow Button */}
                 <button
                   onClick={() => setActiveScreenshotIdx(prev => (prev === 0 ? projectData.screenshots!.length - 1 : prev - 1))}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full flex items-center justify-center bg-black/40 hover:bg-black/80 backdrop-blur-md border border-white/10 text-white/70 hover:text-white transition-[background-color,color,transform] scale-95 hover:scale-105 active:scale-95 shadow-md focus:outline-none"
-                  aria-label="Previous Slide"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full flex items-center justify-center bg-black/40 hover:bg-black/80 backdrop-blur-md border border-white/10 text-white/70 hover:text-white transition-[background-color,color,transform] scale-95 hover:scale-105 active:scale-95 shadow-md focus:outline-none"
+                  aria-label={locale === 'ko' ? '이전 화면' : 'Previous slide'}
                 >
                   <span className="text-xl leading-none">‹</span>
                 </button>
@@ -622,8 +624,8 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
                 {/* Right Arrow Button */}
                 <button
                   onClick={() => setActiveScreenshotIdx(prev => (prev === projectData.screenshots!.length - 1 ? 0 : prev + 1))}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full flex items-center justify-center bg-black/40 hover:bg-black/80 backdrop-blur-md border border-white/10 text-white/70 hover:text-white transition-[background-color,color,transform] scale-95 hover:scale-105 active:scale-95 shadow-md focus:outline-none"
-                  aria-label="Next Slide"
+                  className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full flex items-center justify-center bg-black/40 hover:bg-black/80 backdrop-blur-md border border-white/10 text-white/70 hover:text-white transition-[background-color,color,transform] scale-95 hover:scale-105 active:scale-95 shadow-md focus:outline-none"
+                  aria-label={locale === 'ko' ? '다음 화면' : 'Next slide'}
                 >
                   <span className="text-xl leading-none">›</span>
                 </button>
@@ -633,7 +635,9 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
               <div className={`grid gap-2.5 pt-1 ${
                 projectData.screenshots.length > 4 
                    ? 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4' 
-                   : 'grid-cols-1 sm:grid-cols-3'
+                   : projectData.screenshots.length === 4
+                     ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
+                     : 'grid-cols-1 sm:grid-cols-3'
               }`}>
                 {projectData.screenshots.map((scr, sIdx) => {
                   const isActive = activeScreenshotIdx === sIdx;
@@ -653,10 +657,10 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
                         {String(sIdx + 1).padStart(2, '0')}
                       </div>
                       <div className="space-y-0.5">
-                        <div className={`text-[11px] font-bold tracking-tight line-clamp-1 leading-snug ${isActive ? 'text-accent-gold' : 'text-ink/80'}`}>
+                        <div className={`text-xs font-bold leading-snug ${isActive ? 'text-accent-gold' : 'text-ink/80'}`}>
                           {scr.label}
                         </div>
-                        <div className="text-[11px] font-normal font-mono line-clamp-1 text-ink-3">
+                        <div className="text-xs font-normal leading-snug text-ink-3">
                           {scr.subLabel || (sIdx === 0 ? (locale === 'en' ? "Primary View" : "기본 대시보드") : sIdx === 1 ? (locale === 'en' ? "Data Processing" : "수집 분석 지표") : (locale === 'en' ? "Email Synthesizer" : "이메일 템플레이트"))}
                         </div>
                       </div>
@@ -753,12 +757,12 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
                             {item.step}
                           </span>
                           {item.role && (
-                            <span className={`px-2 py-0.5 rounded text-[8px] font-mono font-semibold uppercase tracking-wider bg-ink/5 text-ink/70`}>
+                            <span className={`px-2 py-0.5 rounded text-[11px] font-mono font-semibold uppercase tracking-wider bg-ink/5 text-ink/70`}>
                               {item.role}
                             </span>
                           )}
                         </div>
-                        <p className={`text-xs leading-relaxed font-normal text-ink/70`}>
+                        <p className={`text-[13px] leading-relaxed font-normal text-ink/70`}>
                           {item.detail}
                         </p>
                       </div>
@@ -811,13 +815,13 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
                           <span className="font-mono text-[11px] font-bold text-accent-gold">ADR 0{idx + 1}</span>
                           <span className="text-[11px] font-bold uppercase tracking-wider text-accent-gold">• {t.decisionLabel}</span>
                         </div>
-                        <h3 className={`text-xs md:text-sm font-semibold leading-snug text-ink`}>
+                        <h3 className={`text-sm md:text-[15px] font-semibold leading-snug text-ink`}>
                           {dec.decision}
                         </h3>
                       </div>
 
                       {/* Alternative Considered */}
-                      <div className="space-y-1 text-xs">
+                      <div className="space-y-1 text-[13px]">
                         <div className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-ink-3">
                           <span>↪</span>
                           <span>{t.alternativeLabel}</span>
@@ -830,19 +834,19 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
                       {/* Why & Tradeoff Grid */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-ink/10">
                         <div className="space-y-1">
-                          <div className="flex items-center gap-1 text-[11px] font-mono uppercase tracking-wider text-green-400">
+                          <div className="flex items-center gap-1 text-[11px] font-mono uppercase tracking-wider text-good">
                             <span>✓</span>
                             <span>{t.whyLabel}</span>
                           </div>
-                          <p className={`text-[11px] leading-relaxed font-normal text-ink/70`}>
+                          <p className={`text-[13px] leading-relaxed font-normal text-ink/70`}>
                             {dec.why}
                           </p>
                         </div>
                         <div className="space-y-1">
-                          <div className="flex items-center gap-1 text-[11px] font-mono uppercase tracking-wider text-orange-400">
+                          <div className="flex items-center gap-1 text-[11px] font-mono uppercase tracking-wider text-warn">
                             <span>{t.tradeoffLabel}</span>
                           </div>
-                          <p className={`text-[11px] leading-relaxed font-normal text-ink/70`}>
+                          <p className={`text-[13px] leading-relaxed font-normal text-ink/70`}>
                             {dec.tradeOffAccepted}
                           </p>
                         </div>
@@ -879,7 +883,7 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
                   ? 'rotate-180 bg-accent-gold/15 border-accent-gold/30' 
                   : ('border-ink/10 hover:border-ink/20')
               }`}>
-                <ChevronDownIcon className={`w-3.5 h-3.5 ${isHurdlesOpen ? 'text-red-500' : 'text-ink-3'}`} />
+                <ChevronDownIcon className={`w-3.5 h-3.5 ${isHurdlesOpen ? 'text-bad' : 'text-ink-3'}`} />
               </div>
             </button>
             
@@ -894,7 +898,7 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
                     <div key={hIdx} className={`${hIdx > 0 ? 'pt-8 md:pt-12' : ''} p-6 md:p-10 pb-8 md:pb-12 space-y-6`}>
                       {hurdle.title && (
                         <div className="flex items-center gap-2">
-                          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-red-500 font-mono">
+                          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-bad font-mono">
                             {hurdle.title}
                           </span>
                         </div>
@@ -904,10 +908,10 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
                         {/* THE INCIDENT */}
                         <div className="space-y-3">
                           <div className="flex items-center gap-2">
-                            <div className="w-5 h-5 rounded-full bg-red-500/10 flex items-center justify-center text-xs text-red-500 font-bold">×</div>
-                            <h3 className="text-[11px] font-bold uppercase tracking-widest text-[#E15A5A]">{t.incident}</h3>
+                            <div className="w-5 h-5 rounded-full bg-bad/10 flex items-center justify-center text-xs text-bad font-bold">×</div>
+                            <h3 className="text-[11px] font-bold uppercase tracking-widest text-bad">{t.incident}</h3>
                           </div>
-                          <p className={`text-xs md:text-sm leading-relaxed max-w-prose text-pretty break-words whitespace-normal w-full min-w-0 font-normal text-ink-3`}>
+                          <p className={`text-sm leading-relaxed max-w-prose text-pretty break-words whitespace-normal w-full min-w-0 font-normal text-ink-3`}>
                             {hurdle.incident}
                           </p>
                         </div>
@@ -915,10 +919,10 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
                         {/* THE DIAGNOSIS */}
                         <div className="space-y-3">
                           <div className="flex items-center gap-2">
-                            <div className="w-5 h-5 rounded-full bg-orange-500/10 flex items-center justify-center text-orange-500"><SearchIcon className="w-3 h-3" /></div>
-                            <h3 className="text-[11px] font-bold uppercase tracking-widest text-orange-500">{t.diagnosis}</h3>
+                            <div className="w-5 h-5 rounded-full bg-warn/10 flex items-center justify-center text-warn"><SearchIcon className="w-3 h-3" /></div>
+                            <h3 className="text-[11px] font-bold uppercase tracking-widest text-warn">{t.diagnosis}</h3>
                           </div>
-                          <p className={`text-xs md:text-sm leading-relaxed max-w-prose text-pretty break-words whitespace-normal w-full min-w-0 font-normal text-ink-3`}>
+                          <p className={`text-sm leading-relaxed max-w-prose text-pretty break-words whitespace-normal w-full min-w-0 font-normal text-ink-3`}>
                             {hurdle.diagnosis}
                           </p>
                         </div>
@@ -926,10 +930,10 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
                         {/* THE RESOLUTION */}
                         <div className="space-y-3">
                           <div className="flex items-center gap-2">
-                            <div className="w-5 h-5 rounded-full bg-green-500/10 flex items-center justify-center text-xs text-green-500 font-bold">✓</div>
-                            <h3 className="text-[11px] font-bold uppercase tracking-widest text-green-500">{t.resolution}</h3>
+                            <div className="w-5 h-5 rounded-full bg-good/10 flex items-center justify-center text-xs text-good font-bold">✓</div>
+                            <h3 className="text-[11px] font-bold uppercase tracking-widest text-good">{t.resolution}</h3>
                           </div>
-                          <p className={`text-xs md:text-sm leading-relaxed max-w-prose text-pretty break-words whitespace-normal w-full min-w-0 font-normal text-ink-3`}>
+                          <p className={`text-sm leading-relaxed max-w-prose text-pretty break-words whitespace-normal w-full min-w-0 font-normal text-ink-3`}>
                             {hurdle.resolution}
                           </p>
                         </div>
@@ -991,7 +995,7 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
                         {projectData.problem.map((prob, pidx) => (
                           <li key={pidx} className="flex gap-4 items-start">
                             <span className="w-1.5 h-1.5 rounded-full bg-red-500 mt-2 flex-shrink-0"></span>
-                            <p className={`text-xs md:text-sm leading-relaxed max-w-prose text-pretty break-words whitespace-normal w-full min-w-0 text-ink/70`}>
+                            <p className={`text-sm leading-relaxed max-w-prose text-pretty break-words whitespace-normal w-full min-w-0 text-ink/70`}>
                               {prob}
                             </p>
                           </li>
@@ -1008,7 +1012,7 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
                             {items.map((sol, sidx) => (
                               <li key={sidx} className="flex gap-4 items-start">
                                 <span className="w-1.5 h-1.5 rounded-full bg-green-500 mt-2 flex-shrink-0"></span>
-                                <p className={`text-xs md:text-sm leading-relaxed max-w-prose text-pretty break-words whitespace-normal w-full min-w-0 text-ink/70`}>
+                                <p className={`text-sm leading-relaxed max-w-prose text-pretty break-words whitespace-normal w-full min-w-0 text-ink/70`}>
                                   {sol}
                                 </p>
                               </li>
@@ -1018,7 +1022,7 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
                         // Lead with the few that matter; the rest sits behind a native disclosure.
                         return part === 0 ? <React.Fragment key={part}>{list}</React.Fragment> : (
                           <details key={part} className="group">
-                            <summary className="cursor-pointer list-none text-xs font-bold text-accent-gold hover:underline min-h-[24px] inline-flex items-center">
+                            <summary className="cursor-pointer list-none text-xs font-bold text-accent-gold hover:underline min-h-[44px] inline-flex items-center">
                               <span className="group-open:hidden">{locale === 'ko' ? `${items.length}개 더 보기` : `Show ${items.length} more`}</span>
                               <span className="hidden group-open:inline">{locale === 'ko' ? '접기' : 'Show less'}</span>
                             </summary>
@@ -1041,8 +1045,8 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full min-w-0">
                           {projectData.architecture.guardrails.map((gr, gidx) => (
                             <div key={gidx} className={`p-4 rounded-xl border w-full min-w-0 border-ink/5 bg-ink/[0.02]`}>
-                              <div className="text-xs font-mono font-bold uppercase tracking-wider mb-2 text-accent-gold opacity-90">{t.edgeCasePrefix} 0{gidx+1}</div>
-                              <p className="text-xs max-w-prose text-pretty break-words whitespace-normal w-full min-w-0 text-ink-3">{gr}</p>
+                              <div className="text-xs font-mono font-bold uppercase tracking-wider mb-2 text-accent-gold">{t.edgeCasePrefix} 0{gidx+1}</div>
+                              <p className="text-[13px] leading-relaxed max-w-prose text-pretty break-words whitespace-normal w-full min-w-0 text-ink-3">{gr}</p>
                             </div>
                           ))}
                         </div>
@@ -1059,14 +1063,14 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
                     <div className="space-y-6 font-mono font-normal text-pretty">
                       <div className="w-full min-w-0">
                         <h4 className="text-xs uppercase tracking-widest font-bold text-accent-gold mb-3">{t.structuredInstruction}</h4>
-                        <pre className="p-4 md:p-6 rounded-xl overflow-x-auto text-[11px] md:text-xs leading-relaxed border border-white/5 bg-black/40 text-green-400 w-full max-w-full whitespace-pre-wrap break-words md:whitespace-pre md:break-normal">
+                        <pre tabIndex={0} className="p-4 md:p-6 rounded-xl overflow-x-auto text-[11px] md:text-xs leading-relaxed border border-white/5 bg-[#101319] text-green-400 w-full max-w-full whitespace-pre-wrap break-words md:whitespace-pre md:break-normal">
                           <code>{projectData.promptEngineering.logic}</code>
                         </pre>
                       </div>
 
                       <div className="w-full min-w-0">
                         <h4 className="text-xs uppercase tracking-widest font-bold text-accent-gold mb-3">{t.runtimeEnforcedSchema}</h4>
-                        <pre className="p-4 md:p-6 rounded-xl overflow-x-auto text-[11px] md:text-xs leading-relaxed border border-white/5 bg-black/40 text-[#a3acb9] w-full max-w-full whitespace-pre-wrap break-words md:whitespace-pre md:break-normal">
+                        <pre tabIndex={0} className="p-4 md:p-6 rounded-xl overflow-x-auto text-[11px] md:text-xs leading-relaxed border border-white/5 bg-[#101319] text-[#a3acb9] w-full max-w-full whitespace-pre-wrap break-words md:whitespace-pre md:break-normal">
                           <code>{projectData.promptEngineering.schema}</code>
                         </pre>
                       </div>
@@ -1088,7 +1092,7 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
           <h2 className="text-3xl md:text-5xl tracking-tight font-serif text-pretty">
             {t.wantToSeeTitle}
           </h2>
-          <p className={`text-xs md:text-base max-w-2xl mx-auto leading-relaxed text-pretty text-ink-3`}>
+          <p className={`text-sm md:text-base max-w-2xl mx-auto leading-relaxed text-pretty text-ink-3`}>
             {t.wantToSeeBody}
           </p>
           <div className="pt-4">
@@ -1125,9 +1129,12 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
       </div>
 
       {lightboxImage && (
-        <div 
+        <dialog
+          ref={showModal}
           id="case-study-lightbox"
-          className="fixed inset-0 z-[300] bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-4 animate-in fade-in duration-300"
+          aria-label={lightboxImage.label}
+          onCancel={e => { e.preventDefault(); setLightboxImage(null); }}
+          className="fixed inset-0 m-0 w-screen h-[100dvh] max-w-none max-h-none border-0 bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-4 animate-in fade-in duration-300"
           onClick={() => setLightboxImage(null)}
         >
           {/* Close button with high-contrast indicator */}
@@ -1156,14 +1163,7 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                   </svg>
                 </div>
-                <p className="text-sm font-bold tracking-wider text-white uppercase font-mono block">
-                  {locale === 'en' ? "Full Screen Asset View" : "전체 슬라이드 뷰어"}
-                </p>
-                <p className="mt-4 text-xs text-white/60 leading-relaxed max-w-xs">
-                  {locale === 'en'
-                    ? "Interactive high-contrast image preview completed. Click anywhere to return, or explore via the live running project link below."
-                    : "데모 슬라이드가 안전하게 빌드되었습니다. 이 창을 닫고 하단의 라이브 서비스 바로가기 링크를 통해 실시간 데모 버전을 감상할 수 있습니다."}
-                </p>
+                <p className="text-sm text-white/80 leading-relaxed">{t.imageFailed}</p>
               </div>
             ) : (
               <img 
@@ -1179,7 +1179,7 @@ export const CaseStudyViewer: React.FC<CaseStudyViewerProps> = React.memo(({
               />
             )}
           </div>
-        </div>
+        </dialog>
       )}
     </div>
   );

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 export interface OrbitItem { id: string; name: string; blurb: string; thumb: string }
 
@@ -11,6 +11,9 @@ interface Props {
   basedIn: string;
   hint: string;
   hintTouch: string;
+  listLabel: string;
+  pauseLabel: string;
+  playLabel: string;
   paused: boolean; // a dialog is open over the orbit
   items: OrbitItem[];
   selectedId: string | null;
@@ -43,9 +46,20 @@ function place(i: number, n: number, angle: number, rx: number) {
 export default function HeroCover(p: Props) {
   const stageRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const s = useRef({ angle: 0, vel: 0, target: null as number | null, rx: 440, hover: false, auto: true, visible: true, reduce: false, last: 0, paused: false, step: false, stepAt: 0,
+  const s = useRef({ angle: 0, vel: 0, target: null as number | null, rx: 440, hover: false, auto: true, visible: true, reduce: false, last: 0, paused: false, stopped: false, step: false, stepAt: 0,
     drag: null as null | { x: number; last: number; t: number; moved: boolean; id: number } });
   const n = p.items.length;
+
+  // Visitor's own pause: holds until they press play, unlike the short pause after a drag.
+  const [stopped, setStopped] = useState(false);
+  const toggleSpin = () => {
+    const st = s.current;
+    st.stopped = !stopped;
+    st.auto = stopped;
+    st.vel = 0;
+    st.stepAt = performance.now();
+    setStopped(!stopped);
+  };
 
   // Bring card i to the front by the shortest way round.
   const focus = (i: number) => {
@@ -110,7 +124,7 @@ export default function HeroCover(p: Props) {
           st.vel *= Math.pow(0.04, dt);
         } else if (st.step && now - st.last > 150 && Math.abs(st.angle - snap(st.angle)) > 0.05) {
           st.target = snap(st.angle); // settle a swipe on the nearest card
-        } else if (!st.auto && !st.reduce && !st.paused && now - st.last > IDLE_MS) {
+        } else if (!st.auto && !st.reduce && !st.paused && !st.stopped && now - st.last > IDLE_MS) {
           st.auto = true;
           st.stepAt = now;
         } else if (st.auto && st.step) {
@@ -183,7 +197,7 @@ export default function HeroCover(p: Props) {
             <span className="w-1.5 h-1.5 rounded-full bg-[#5fd48b]" />
             {p.nowChip}
           </span>
-          <a href="#contact" onClick={p.onContact} className={`inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full border transition-colors hover:text-accent-gold ${glass}`}>
+          <a href="#contact" onClick={p.onContact} className={`relative before:absolute before:inset-x-0 before:inset-y-[-6px] before:content-[''] inline-flex items-center gap-1.5 min-h-8 py-1 px-3.5 rounded-full border transition-colors hover:text-accent-gold ${glass}`}>
             {p.basedIn} <span aria-hidden>→</span>
           </a>
         </div>
@@ -199,7 +213,7 @@ export default function HeroCover(p: Props) {
           onPointerLeave={() => { s.current.hover = false; }}
           className="orbit-stage relative mt-2 sm:mt-4 h-[260px] sm:h-[400px] lg:h-[480px] select-none cursor-grab active:cursor-grabbing touch-pan-y"
         >
-          <ul className="absolute left-1/2 top-[44%] sm:top-[48%] w-0 h-0" aria-label="Projects">
+          <ul className="absolute left-1/2 top-[44%] sm:top-[48%] w-0 h-0" aria-label={p.listLabel}>
             {p.items.map((it, i) => {
               const sel = it.id === p.selectedId;
               const pos = place(i, n, 0, 460);
@@ -259,7 +273,16 @@ export default function HeroCover(p: Props) {
               >
                 {p.ctaResume}
               </button>
-              <span className="text-[12px] text-ink-3">
+              <span className="basis-full flex items-center gap-2.5 text-[12px] text-ink-3">
+                <button
+                  onClick={toggleSpin}
+                  aria-label={stopped ? p.playLabel : p.pauseLabel}
+                  className="motion-reduce:hidden relative shrink-0 w-8 h-8 rounded-full border border-ink/15 text-ink/80 hover:bg-ink/5 inline-flex items-center justify-center transition-colors before:absolute before:inset-[-6px] before:content-['']"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="w-3.5 h-3.5">
+                    <path d={stopped ? 'M8 5v14l11-7z' : 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z'} />
+                  </svg>
+                </button>
                 <span className="hidden [@media(hover:hover)]:inline">{p.hint}</span>
                 <span className="[@media(hover:hover)]:hidden">{p.hintTouch}</span>
               </span>

@@ -18,6 +18,15 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href="https://www.jason-portfolio.com/" />
 
+    <!-- Set the theme before first paint so light-mode visitors never see the dark page -->
+    <script>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t === 'light' || (t !== 'dark' && matchMedia('(prefers-color-scheme: light)').matches)) document.documentElement.classList.add('light');
+      })();
+    </script>
+
     <!-- Open Graph / Facebook / Instagram / KakaoTalk -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.jason-portfolio.com/" />
@@ -61,9 +70,12 @@
             --rgb-card: 26 30 38;
             --rgb-inset: 16 19 25;
             --rgb-gold: 226 184 125;
+            --rgb-good: 74 222 128;
+            --rgb-warn: 251 146 60;
+            --rgb-bad: 248 113 113;
         }
         
-        body.light {
+        html.light {
             --surface-canvas: #faf9f6;
             --surface-panel: #ffffff;
             --surface-card: #f3f4f6;
@@ -79,11 +91,14 @@
             --status-green: #15803d;
             --rgb-ink: 20 23 29;
             --rgb-ink-2: 75 85 99;
-            --rgb-ink-3: 107 114 128;
+            --rgb-ink-3: 92 99 112;
             --rgb-canvas: 250 249 246;
             --rgb-card: 255 255 255;
             --rgb-inset: 242 241 236;
-            --rgb-gold: 138 100 36; /* darker gold: 5:1 on cream */
+            --rgb-gold: 122 86 28; /* darker gold: readable on cream and on its own tint */
+            --rgb-good: 22 101 52;
+            --rgb-warn: 154 52 18;
+            --rgb-bad: 185 28 28;
         }
         
         html, body {
@@ -107,7 +122,7 @@
 
         /* Keyboard Accessible Focus Rings */
         :focus-visible {
-            outline: 2px solid #e2b87d !important;
+            outline: 2px solid rgb(var(--rgb-gold)) !important;
             outline-offset: 2px !important;
         }
 
@@ -158,7 +173,7 @@
             border: 1px solid rgba(250, 249, 246, 0.08);
         }
 
-        body.light .glass-panel {
+        html.light .glass-panel {
             background: #ffffff; /* Solid white canvas tone */
             border: 1px solid rgba(0, 0, 0, 0.08);
             box-shadow: 0 12px 40px -10px rgba(0,0,0,0.05);
@@ -188,7 +203,7 @@
             }
         }
 
-        body.light .shiny-cta {
+        html.light .shiny-cta {
             background: #1a1c23;
             color: #ffffff;
             border: none;

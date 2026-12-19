@@ -28,6 +28,9 @@ export default {
           clay: '#8c6239'
         },
         ink: { DEFAULT: 'rgb(var(--rgb-ink) / <alpha-value>)', 2: 'rgb(var(--rgb-ink-2) / <alpha-value>)', 3: 'rgb(var(--rgb-ink-3) / <alpha-value>)' },
+        good: 'rgb(var(--rgb-good) / <alpha-value>)',
+        warn: 'rgb(var(--rgb-warn) / <alpha-value>)',
+        bad: 'rgb(var(--rgb-bad) / <alpha-value>)',
         canvas: 'rgb(var(--rgb-canvas) / <alpha-value>)',
         card: 'rgb(var(--rgb-card) / <alpha-value>)',
         inset: 'rgb(var(--rgb-inset) / <alpha-value>)'

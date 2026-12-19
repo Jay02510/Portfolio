@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo, useCallback, lazy, Suspense } from
 import FeedbackBox from './components/FeedbackBox.tsx';
 import HeroCover, { type OrbitItem } from './components/HeroCover.tsx';
 import ProjectModal from './components/ProjectModal.tsx';
-import { SunIcon, MoonIcon } from './components/Icons.tsx';
+import { SunIcon, MoonIcon, ChevronDownIcon } from './components/Icons.tsx';
 import { track } from '@vercel/analytics';
 
 // Case studies (viewer + ~2,600 lines of data) load only when one is opened.
@@ -86,7 +86,12 @@ const COPY = {
     basedValue: "South Korea, open to remote",
     langLabel: "Languages",
     langValue: "English (native), Korean (professional working, used daily at work)",
-    footerNote: "Built and maintained by hand"
+    footerNote: "Built and maintained by hand",
+    skip: "Skip to content",
+    themeLabel: "Toggle theme",
+    orbitLabel: "Projects",
+    orbitPause: "Pause carousel",
+    orbitPlay: "Play carousel"
   },
   ko: {
     navWork: "주요 프로젝트",
@@ -118,7 +123,12 @@ const COPY = {
     basedValue: "대한민국, 원격 근무 가능",
     langLabel: "언어",
     langValue: "영어(모국어), 한국어(업무 수준, 매일 업무에 사용)",
-    footerNote: "직접 만들고 관리합니다"
+    footerNote: "직접 만들고 관리합니다",
+    skip: "본문으로 건너뛰기",
+    themeLabel: "테마 전환",
+    orbitLabel: "프로젝트",
+    orbitPause: "자동 회전 멈추기",
+    orbitPlay: "자동 회전 켜기"
   }
 };
 
@@ -575,7 +585,7 @@ const SHIPPED_PROJECTS: Record<'en' | 'ko', ShippedProject[]> = {
   ]
 };
 
-const LOG: LogEntry[] = [
+const LOG: LogEntry[] = ([
   {
     date: "2026-12-19",
     type: "feature",
@@ -744,9 +754,14 @@ const LOG: LogEntry[] = [
     descEn: "Gateway-level pipeline that discards worksheet images the moment evaluation finishes, so no image of a child's work is stored.",
     descKo: "평가가 끝나는 즉시 숙제 이미지를 폐기하는 게이트웨이 파이프라인으로, 아이의 숙제 이미지를 저장하지 않습니다."
   }
-];
+] as LogEntry[]).sort((a, b) => b.date.localeCompare(a.date));
 
 type Locale = 'en' | 'ko';
+
+export const HOME_TITLE: Record<Locale, string> = {
+  en: 'Jason Benjamin — AI Product Engineer',
+  ko: 'Jason Benjamin — AI 프로덕트 엔지니어',
+};
 
 export const CASE_IDS = ['vodabi', 'chekki', 'seoul-commute', 'chekki-teacher', 'hagwon-readiness', 'lanternwick', 'bridgerecruit', 'lead-enrichment'];
 
@@ -770,18 +785,17 @@ export default function App({ initialPath }: { initialPath?: string }) {
   const [selectedId, setSelectedId] = useState<string>('vodabi');
   const [modalOpen, setModalOpen] = useState(false);
 
-  // Start from the visitor's saved choice, else their OS setting (after mount, so SSR stays dark)
+  // The inline script in index.html picks the theme before first paint; read it back after mount, so SSR stays dark
   useEffect(() => {
-    let saved: string | null = null;
-    try { saved = localStorage.getItem('theme'); } catch {}
-    if (saved === 'light' || saved === 'dark') setTheme(saved);
-    else if (window.matchMedia('(prefers-color-scheme: light)').matches) setTheme('light');
+    if (document.documentElement.classList.contains('light')) setTheme('light');
   }, []);
 
-  // Keep the CSS custom-property theme (index.html body.light rules) in sync with React state
-  useEffect(() => {
-    document.body.classList.toggle('light', theme === 'light');
-  }, [theme]);
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.classList.toggle('light', next === 'light');
+    try { localStorage.setItem('theme', next); } catch {}
+    setTheme(next);
+  };
 
   // Keep the document language in sync so screen readers and :lang(ko) CSS rules work correctly
   useEffect(() => {
@@ -829,6 +843,11 @@ export default function App({ initialPath }: { initialPath?: string }) {
     setLocale(next);
     history.replaceState(null, '', pathFor(next, activeCaseStudyId));
   };
+
+  // Case studies set their own title (CaseStudyViewer), because their text loads on demand
+  useEffect(() => {
+    if (!activeCaseStudyId) document.title = HOME_TITLE[locale];
+  }, [activeCaseStudyId, locale]);
 
   const L = COPY[locale];
 
@@ -891,7 +910,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
     if (el) {
       const offset = 80;
       const pos = el.getBoundingClientRect().top + window.pageYOffset - offset;
-      window.scrollTo({ top: pos, behavior: 'smooth' });
+      window.scrollTo({ top: pos }); // smooth comes from CSS, which turns it off for reduced motion
     }
   };
 
@@ -901,6 +920,8 @@ export default function App({ initialPath }: { initialPath?: string }) {
     <div className={`min-h-screen font-sans transition-colors duration-200 ${
       'bg-canvas text-ink'
     }`}>
+      <a data-page href="#top" className="skip-to-content">{L.skip}</a>
+
       {/* STICKY HEADER */}
       <header data-page className={`sticky top-0 z-50 border-b backdrop-blur-md transition-colors ${
         'bg-canvas/90 border-ink/10'
@@ -909,7 +930,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
           <a
             href="#top"
             onClick={scrollToSection('top')}
-            className="min-w-0 truncate font-display text-[15px] font-medium tracking-wide hover:text-accent-gold transition-colors"
+            className="min-w-0 truncate py-2.5 font-display text-[15px] font-medium tracking-wide hover:text-accent-gold transition-colors"
           >
             Jason Benjamin
           </a>
@@ -918,21 +939,21 @@ export default function App({ initialPath }: { initialPath?: string }) {
             <a
               href="#work"
               onClick={scrollToSection('work')}
-              className="transition-colors text-ink/70 hover:text-ink"
+              className="py-3 transition-colors text-ink/70 hover:text-ink"
             >
               {L.navWork}
             </a>
             <a
               href="#log"
               onClick={scrollToSection('log')}
-              className="transition-colors text-ink/70 hover:text-ink"
+              className="py-3 transition-colors text-ink/70 hover:text-ink"
             >
               {L.navLog}
             </a>
             <a
               href="#contact"
               onClick={scrollToSection('contact')}
-              className="transition-colors text-ink/70 hover:text-ink"
+              className="py-3 transition-colors text-ink/70 hover:text-ink"
             >
               {L.navContact}
             </a>
@@ -941,15 +962,15 @@ export default function App({ initialPath }: { initialPath?: string }) {
           <div className="shrink-0 flex items-center gap-2 sm:gap-2.5">
             <button
               onClick={switchLocale}
-              className={`h-[34px] px-2.5 sm:px-3 whitespace-nowrap rounded-full border text-xs font-semibold tracking-wider transition-[background-color,transform] active:scale-95 ${
+              className={`relative before:absolute before:inset-x-0 before:inset-y-[-5px] before:content-[''] h-[34px] px-2.5 sm:px-3 whitespace-nowrap rounded-full border text-xs font-semibold tracking-wider transition-[background-color,transform] active:scale-95 ${
                 'border-ink/15 text-ink/80 hover:bg-ink/5'
               }`}
             >
               {L.localeSwitch}
             </button>
             <button
-              onClick={() => setTheme(t => { const n = t === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('theme', n); } catch {} return n; })}
-              aria-label="Toggle theme"
+              onClick={toggleTheme}
+              aria-label={L.themeLabel}
               className={`relative w-[34px] h-[34px] rounded-full border flex items-center justify-center transition-colors before:absolute before:inset-[-5px] before:content-[''] ${
                 'border-ink/15 text-ink/80 hover:bg-ink/5'
               }`}
@@ -959,7 +980,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
             <a
               href="mailto:jsn.benjamin@gmail.com"
               onClick={() => track('email_click', { from: 'header' })}
-              className="h-[34px] px-3 sm:px-4 whitespace-nowrap rounded-full bg-accent-fill text-[#14171d] font-bold text-xs tracking-wider inline-flex items-center hover:brightness-105 active:scale-95 transition-[filter,transform]"
+              className="relative before:absolute before:inset-x-0 before:inset-y-[-5px] before:content-[''] h-[34px] px-3 sm:px-4 whitespace-nowrap rounded-full bg-accent-fill text-[#14171d] font-bold text-xs tracking-wider inline-flex items-center hover:brightness-105 active:scale-95 transition-[filter,transform]"
             >
               {L.emailBtn}
             </a>
@@ -980,6 +1001,9 @@ export default function App({ initialPath }: { initialPath?: string }) {
           basedIn={L.basedIn}
           hint={L.orbitHint}
           hintTouch={L.orbitHintTouch}
+          listLabel={L.orbitLabel}
+          pauseLabel={L.orbitPause}
+          playLabel={L.orbitPlay}
           paused={modalOpen}
           items={orbitItems}
           selectedId={selectedId}
@@ -1053,7 +1077,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
             </h2>
             <button
               onClick={() => setIsLogExpanded(!isLogExpanded)}
-              className={`h-[34px] px-3.5 rounded-full border text-xs font-bold tracking-wider transition-[background-color,transform] active:scale-95 ${
+              className={`relative before:absolute before:inset-x-0 before:inset-y-[-5px] before:content-[''] h-[34px] px-3.5 rounded-full border text-xs font-bold tracking-wider transition-[background-color,transform] active:scale-95 ${
                 'border-ink/15 text-ink/80 hover:bg-ink/5'
               }`}
             >
@@ -1064,12 +1088,16 @@ export default function App({ initialPath }: { initialPath?: string }) {
           <div className={`mt-6 border-t divide-y ${
             'border-ink/10 divide-ink/10'
           }`}>
-            {displayedLog.map((e, idx) => (
-              <div key={idx} className="py-3.5 grid grid-cols-[88px_minmax(0,1fr)] sm:grid-cols-[110px_90px_minmax(0,1fr)] gap-x-4 sm:gap-x-6 items-baseline">
-                <span className="text-xs font-mono text-ink-3">{e.date}</span>
-                <span className="hidden sm:inline text-[11px] font-bold tracking-widest uppercase text-accent-gold">[{e.type}]</span>
-                <span className="text-sm md:text-[14.5px] font-medium line-clamp-2 md:line-clamp-1" title={locale === 'ko' ? e.descKo : e.descEn}>{locale === 'ko' ? e.titleKo : e.titleEn}</span>
-              </div>
+            {displayedLog.map(e => (
+              <details key={e.date + e.titleEn} className="group">
+                <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden py-3.5 grid grid-cols-[80px_minmax(0,1fr)_16px] sm:grid-cols-[110px_90px_minmax(0,1fr)_16px] gap-x-3 sm:gap-x-6 items-baseline transition-colors hover:text-accent-gold">
+                  <span className="text-xs font-mono text-ink-3">{e.date}</span>
+                  <span className="hidden sm:inline text-[11px] font-bold tracking-widest uppercase text-accent-gold">[{e.type}]</span>
+                  <span className="text-sm md:text-[14.5px] font-medium">{locale === 'ko' ? e.titleKo : e.titleEn}</span>
+                  <ChevronDownIcon className="w-4 h-4 self-center text-ink-3 transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="pb-5 pl-[92px] sm:pl-[248px] pr-7 sm:pr-10 max-w-[900px] text-sm leading-relaxed text-ink-2">{locale === 'ko' ? e.descKo : e.descEn}</p>
+              </details>
             ))}
           </div>
         </section>
@@ -1164,7 +1192,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
 
       </main>
 
-      <div data-page><FeedbackBox theme={theme} /></div>
+      <div data-page><FeedbackBox locale={locale} /></div>
 
       {/* FOOTER */}
       <footer data-page className={`border-t py-8 transition-colors ${

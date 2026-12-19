@@ -25,12 +25,16 @@ export default function ResumeModal({ isOpen, onClose, theme, locale }: ResumeMo
 
     window.addEventListener('keydown', handleKeyDown);
     const prevActiveElement = document.activeElement as HTMLElement;
+    // Keep Tab and screen readers out of the page behind
+    const page = document.querySelectorAll<HTMLElement>('[data-page]');
+    page.forEach(el => { el.inert = true; });
 
     // Focus close button or container on mount
     dialogRef.current?.focus();
 
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
+      page.forEach(el => { el.inert = false; });
       prevActiveElement?.focus?.();
     };
   }, [isOpen, onClose]);

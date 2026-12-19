@@ -480,7 +480,7 @@ export default function UnifiedResume({ locale, theme }: ResumeProps) {
                   {data.experience.vodabi.company[locale]}
                 </span>
               </div>
-              <span className="text-xs font-mono opacity-60 shrink-0 text-accent-gold font-bold">
+              <span className="text-xs font-mono shrink-0 text-accent-gold font-bold">
                 {data.experience.vodabi.period[locale]}
               </span>
             </div>
@@ -514,7 +514,7 @@ export default function UnifiedResume({ locale, theme }: ResumeProps) {
                   {data.experience.chekki.company[locale]}
                 </span>
               </div>
-              <span className="text-xs font-mono opacity-60 shrink-0 text-accent-gold font-bold">
+              <span className="text-xs font-mono shrink-0 text-accent-gold font-bold">
                 {data.experience.chekki.period[locale]}
               </span>
             </div>
@@ -548,7 +548,7 @@ export default function UnifiedResume({ locale, theme }: ResumeProps) {
                   {data.experience.blend.company[locale]}
                 </span>
               </div>
-              <span className="text-xs font-mono opacity-60 shrink-0 text-accent-gold font-bold">
+              <span className="text-xs font-mono shrink-0 text-accent-gold font-bold">
                 {data.experience.blend.period[locale]}
               </span>
             </div>
@@ -583,7 +583,7 @@ export default function UnifiedResume({ locale, theme }: ResumeProps) {
                   {job.company[locale]}
                 </span>
               </div>
-              <span className="text-xs font-mono opacity-60 shrink-0 text-accent-gold font-bold">
+              <span className="text-xs font-mono shrink-0 text-accent-gold font-bold">
                 {job.period[locale]}
               </span>
             </div>
@@ -625,7 +625,7 @@ export default function UnifiedResume({ locale, theme }: ResumeProps) {
                   {job.company[locale]}
                 </span>
               </div>
-              <span className="text-xs font-mono opacity-60 shrink-0 text-accent-gold font-bold">
+              <span className="text-xs font-mono shrink-0 text-accent-gold font-bold">
                 {job.period[locale]}
               </span>
             </div>
@@ -708,7 +708,7 @@ export default function UnifiedResume({ locale, theme }: ResumeProps) {
                   <div className="text-xs sm:text-sm font-bold text-accent-gold">
                     {edu.degree[locale]}
                   </div>
-                  <span className="text-xs font-mono text-accent-gold/80 shrink-0 font-bold">
+                  <span className="text-xs font-mono text-accent-gold shrink-0 font-bold">
                     {edu.year}
                   </span>
                 </div>
