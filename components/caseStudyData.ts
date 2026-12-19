@@ -122,6 +122,85 @@ function scoreAssessment(answers) {
       }
     ]
   },
+  "lanternwick": {
+    title: "Lanternwick: a website and after-hours front desk for English academies",
+    tagline: "A live, clickable demo for hagwon directors: a mobile-first academy website in English, Korean and Spanish, with a concierge chat that answers parents' questions and books a free trial class or 1:1 consultation on the page.",
+    meta: {
+      "role": "Product engineer",
+      "team": "Solo",
+      "status": "Live demo, fictional school"
+    },
+    liveUrl: "https://demo.jason-portfolio.com",
+    liveLabel: "Open the live demo",
+    screenshots: [
+      { "label": "Home", "url": "/screenshots/lanternwick/01-home-en.webp", "subLabel": "Parents can start with a class or the chat" },
+      { "label": "Chat to booking", "url": "/screenshots/lanternwick/02-chat-en.webp", "subLabel": "Question, time and confirmation on a phone" },
+      { "label": "Schedule", "url": "/screenshots/lanternwick/03-schedule-en.webp", "subLabel": "Each time links to a trial or the waitlist" },
+      { "label": "For schools", "url": "/screenshots/lanternwick/04-schools-en.webp", "subLabel": "Directors preview their own name and colours" }
+    ],
+    stats: [
+      { "label": "Website", "value": "4 pages, 5 class tracks" },
+      { "label": "Languages", "value": "English, Korean, Spanish" },
+      { "label": "Required consents", "value": "2 per booking form", "detail": "Privacy, and guardian consent for under-14s" }
+    ],
+    problem: [
+      "Parents often look for classes in the evening, when nobody is at the academy's front desk to answer.",
+      "Fees, class times and trial bookings tend to sit in separate places: a website, a blog, a KakaoTalk channel and a phone line.",
+      "A director can't judge a website and chat service from a slide. They need to try it the way a parent would, with their own school's name on it."
+    ],
+    solution: [
+      "Four pages cover what a parent needs: Home, Programs, Schedule & Book, and a For Schools page that explains the offer to directors.",
+      "The concierge answers questions about classes, fees, times and the trial, then takes the parent through class, time, details and confirmation without leaving the chat.",
+      "It picks up a child's age or Korean school grade from the message, so \"초등 3학년\" leads straight to the Juniors class.",
+      "Open class times can be tapped to book. Full ones offer a waitlist.",
+      "A hagwon preset switches prices to won, adds grade and school to the form, and puts KakaoTalk and Naver TalkTalk ahead of WhatsApp and phone. In the demo these channels are labelled samples.",
+      "Directors can type their school's name and choose one of three palettes to see the site as their own. After a booking, they can open a preview of what the school would receive."
+    ],
+    coreLoop: [
+      { "step": "01. Ask", "role": "Parent", "detail": "Types a question, or taps a suggested one, in English, Korean or Spanish." },
+      { "step": "02. Match", "role": "Concierge", "detail": "Finds the topic and the child's age or grade, then answers from the class list." },
+      { "step": "03. Book", "role": "Parent", "detail": "Picks an open time, fills in the form and ticks both consent boxes." },
+      { "step": "04. Confirm", "role": "Browser", "detail": "Shows a reference number, a calendar file and a preview of the school's alert. Nothing is sent." }
+    ],
+    stack: ["TypeScript", "Vite", "Vercel", "Vercel Web Analytics"],
+    decisions: [
+      {
+        "decision": "Scripted concierge in the public demo",
+        "alternativeConsidered": "Connecting the chat to a live language model",
+        "why": "Anyone can open the demo, so it has to give the same correct answer every time, with no usage cost and no invented fees or class times.",
+        "tradeOffAccepted": "It only understands the topics it was written for. It shows the booking experience, not how well a model would answer."
+      },
+      {
+        "decision": "Program guides and a trial class, with no level test",
+        "alternativeConsidered": "An online placement quiz that sorts children into levels",
+        "why": "Classes are described by age and by what children practise. A teacher suggests a class after meeting the child, so the site never scores or sorts a student before enrolment.",
+        "tradeOffAccepted": "The academy learns less about a child's level before the first visit."
+      },
+      {
+        "decision": "Keep demo bookings in the browser",
+        "alternativeConsidered": "A backend that stores and sends each booking",
+        "why": "Visitors may type real names and children's ages. With nothing sent to a server, there is no personal data to protect or delete.",
+        "tradeOffAccepted": "A real school still needs a backend, its own messaging channels and a privacy policy connected before launch."
+      }
+    ],
+    architecture: {
+      guardrails: [
+        "A booking can't be confirmed until both the privacy and guardian consent boxes are ticked.",
+        "Booking details stay in the visitor's browser. The site has no booking API.",
+        "Sample prices, times and contact channels are labelled as samples, and every page says the academy is fictional."
+      ]
+    },
+    impact: {
+      value: [
+        "Directors can try the full parent journey, from first question to confirmed trial, before any sales call.",
+        "The same demo works for Korean hagwons and for academies abroad by switching the preset."
+      ],
+      security: [
+        "The consent fields are modelled on Korea's Personal Information Protection Act (PIPA), including guardian consent for children under 14. They are a starting point for a school's own legal review, not a compliance guarantee.",
+        "The demo runs as its own Vercel project, separate from this portfolio."
+      ]
+    }
+  },
   vodabi: {
     title: "VODATalk: voice AI sales training and scoring",
     tagline: "Sales staff practise calls with AI customers by voice, get a rubric score and coaching after each call, and managers see how the team is improving.",
@@ -1705,6 +1784,85 @@ function scoreAssessment(answers) {
         "resolution": "구간마다 고정 ID를 두어 새 제출에 함께 저장하고, ID로 묶게 했습니다. 기존 기록은 영어나 한국어 이름으로 다시 연결해서 데이터 이전이 필요 없었습니다."
       }
     ]
+  },
+  "lanternwick": {
+    title: "랜턴윅: 영어학원을 위한 웹사이트와 24시간 상담 데스크",
+    tagline: "학원 원장이 직접 눌러 볼 수 있는 라이브 데모입니다. 한국어·영어·스페인어를 지원하는 모바일 우선 학원 웹사이트에서, 상담 채팅이 학부모 질문에 답하고 무료 체험수업이나 1:1 상담을 바로 예약합니다.",
+    meta: {
+      "role": "프로덕트 엔지니어",
+      "team": "1인",
+      "status": "라이브 데모 (가상의 학원)"
+    },
+    liveUrl: "https://demo.jason-portfolio.com",
+    liveLabel: "라이브 데모 열기",
+    screenshots: [
+      { "label": "홈", "url": "/screenshots/lanternwick/01-home-ko.webp", "subLabel": "수업 찾기나 채팅으로 바로 시작" },
+      { "label": "채팅에서 예약까지", "url": "/screenshots/lanternwick/02-chat-ko.webp", "subLabel": "휴대폰에서 질문, 시간 선택, 확인까지" },
+      { "label": "시간표", "url": "/screenshots/lanternwick/03-schedule-ko.webp", "subLabel": "시간마다 체험 예약 또는 대기 신청" },
+      { "label": "학원용 안내", "url": "/screenshots/lanternwick/04-schools-ko.webp", "subLabel": "우리 학원 이름과 색상으로 미리보기" }
+    ],
+    stats: [
+      { "label": "웹사이트", "value": "4페이지, 5개 반" },
+      { "label": "언어", "value": "한국어·영어·스페인어" },
+      { "label": "필수 동의", "value": "예약 양식당 2개", "detail": "개인정보 동의, 만 14세 미만 보호자 동의" }
+    ],
+    problem: [
+      "학부모는 저녁에 학원을 알아보는 경우가 많지만, 그 시간에는 데스크에서 답해 줄 사람이 없습니다.",
+      "수강료, 시간표, 체험수업 예약이 웹사이트, 블로그, 카카오톡 채널, 전화로 흩어져 있기 쉽습니다.",
+      "원장이 소개 자료만 보고 웹사이트와 상담 채팅을 판단하기는 어렵습니다. 우리 학원 이름을 넣고 학부모처럼 직접 써 봐야 합니다."
+    ],
+    solution: [
+      "학부모에게 필요한 내용을 홈, 프로그램, 시간표·예약에 담고, 원장에게 서비스를 설명하는 학교용 페이지를 더한 4페이지 구성",
+      "상담 채팅이 수업, 수강료, 시간, 체험수업 질문에 답한 뒤, 채팅 안에서 반 선택, 시간 선택, 정보 입력, 확인까지 안내",
+      "메시지에서 아이의 나이나 학년을 알아듣고, '초등 3학년'이라고 쓰면 바로 주니어반을 안내",
+      "자리가 있는 시간은 눌러서 예약하고, 마감된 시간은 대기 신청",
+      "한국 학원용 설정을 켜면 가격이 원화로 바뀌고, 양식에 학년과 학교가 추가되며, 카카오톡과 네이버 톡톡이 왓츠앱과 전화보다 먼저 표시됨. 데모의 연락 채널은 샘플로 표시",
+      "원장이 학원 이름을 입력하고 세 가지 색상 중 하나를 골라 우리 학원 사이트처럼 미리보기. 예약 후에는 학원이 받을 알림도 미리보기로 확인"
+    ],
+    coreLoop: [
+      { "step": "01. 질문", "role": "학부모", "detail": "한국어, 영어, 스페인어로 질문을 쓰거나 추천 질문을 누릅니다." },
+      { "step": "02. 안내", "role": "상담 채팅", "detail": "질문 주제와 아이의 나이·학년을 파악해 수업 정보로 답합니다." },
+      { "step": "03. 예약", "role": "학부모", "detail": "빈 시간을 고르고 양식을 채운 뒤 두 가지 동의에 체크합니다." },
+      { "step": "04. 확인", "role": "브라우저", "detail": "참조 번호, 캘린더 파일, 학원이 받을 알림 미리보기를 보여줍니다. 실제로 전송되는 것은 없습니다." }
+    ],
+    stack: ["TypeScript", "Vite", "Vercel", "Vercel Web Analytics"],
+    decisions: [
+      {
+        "decision": "공개 데모의 상담 채팅은 정해진 규칙으로 답변",
+        "alternativeConsidered": "채팅을 실시간 언어 모델에 연결",
+        "why": "누구나 열어 볼 수 있는 데모라서 언제나 같은 정확한 답을 해야 합니다. 사용 비용이 들지 않고, 없는 수강료나 수업 시간을 지어낼 일도 없습니다.",
+        "tradeOffAccepted": "미리 준비한 주제만 이해합니다. 예약 경험은 보여주지만, 모델이 얼마나 잘 답하는지는 보여주지 않습니다."
+      },
+      {
+        "decision": "레벨 테스트 없이 프로그램 안내와 체험수업으로 구성",
+        "alternativeConsidered": "아이를 레벨별로 나누는 온라인 배치 퀴즈",
+        "why": "수업을 나이와 연습 내용으로 소개하고, 선생님이 아이를 만난 뒤 반을 제안합니다. 등록 전에 사이트가 아이를 점수로 평가하거나 나누지 않습니다.",
+        "tradeOffAccepted": "첫 방문 전에 학원이 아이의 수준을 미리 알기 어렵습니다."
+      },
+      {
+        "decision": "데모 예약은 브라우저에만 보관",
+        "alternativeConsidered": "예약을 저장하고 전송하는 백엔드",
+        "why": "방문자가 실제 이름과 아이 나이를 입력할 수 있습니다. 서버로 보내지 않으면 보호하거나 삭제해야 할 개인정보도 생기지 않습니다.",
+        "tradeOffAccepted": "실제 학원에서 쓰려면 백엔드, 학원의 메시지 채널, 개인정보 처리방침을 연결해야 합니다."
+      }
+    ],
+    architecture: {
+      guardrails: [
+        "개인정보 동의와 보호자 동의를 모두 체크해야 예약 확정 가능",
+        "예약 정보는 방문자의 브라우저에만 남고, 사이트에 예약 API가 없음",
+        "가격, 시간, 연락 채널은 샘플로 표시하고, 모든 페이지에 가상의 학원임을 안내"
+      ]
+    },
+    impact: {
+      value: [
+        "원장이 영업 통화 전에 첫 질문부터 체험수업 확정까지 학부모의 전체 과정을 직접 체험",
+        "설정만 바꾸면 같은 데모를 한국 학원과 해외 학원 모두에 사용"
+      ],
+      security: [
+        "동의 항목은 만 14세 미만 보호자 동의를 포함해 한국 개인정보 보호법을 참고해 구성. 법적 준수를 보장하는 것이 아니라 학원의 법률 검토를 위한 출발점",
+        "데모는 이 포트폴리오와 분리된 별도의 Vercel 프로젝트로 운영"
+      ]
+    }
   },
   vodabi: {
     title: "보다톡: 음성 AI 세일즈 훈련·평가",

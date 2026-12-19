@@ -17,6 +17,7 @@ I build AI products for Korean English academies, taking them from the first tea
 | Project | What it is | Status |
 | :--- | :--- | :--- |
 | **[Hagwon AI Readiness Index](https://ai-readiness.chekkiai.com)** | Bilingual self-assessment quiz that emails a personalised report and feeds the Chekki sales funnel. | Live |
+| **[Lanternwick Language Academy](https://demo.jason-portfolio.com)** | Interactive demo for English academies: a trilingual website with a scripted front-desk chat that books trial classes. The school is fictional. | Live demo |
 | **[BridgeRecruit](https://bridgerecruit-demo.vercel.app/)** | Outlook add-in and pipeline dashboard for international school admissions. | Live demo |
 | EduPlanner Pro | School timetabling: a TypeScript solver enforces hard constraints, and a reasoning model resolves the conflicts that remain. | Not shown on the site for now |
 | Benchmark Explorer | Turns raw assessment scores into CEFR and Cambridge YLE skill maps. | Not shown on the site for now |

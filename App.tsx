@@ -146,6 +146,7 @@ const ORBIT_META: Record<string, { en: string; ko: string; thumb: string; blurb:
   "chekki-english-1": { en: "Chekki English 1", ko: "채키 영어 1", thumb: "/orbit/textbook.webp", blurb: { en: "Reading workbook for ages 4–7", ko: "만 4–7세 영어 읽기 워크북" } },
   "chekki-teacher": { en: "Chekki Schools", ko: "채키 스쿨즈", thumb: "/screenshots/chekki-schools/02-director-dashboard-720.webp", blurb: { en: "Academy CRM for directors and teachers", ko: "원장·강사용 학원 CRM" } },
   "hagwon-readiness": { en: "AI Readiness Index", ko: "학원 AI 준비도 지표", thumb: "/orbit/hagwon-readiness.webp", blurb: { en: "AI readiness quiz for academies", ko: "학원 AI 준비도 진단 퀴즈" } },
+  lanternwick: { en: "Lanternwick Language Academy", ko: "랜턴윅 어학원", thumb: "/orbit/lanternwick.webp", blurb: { en: "Academy website and front-desk chat demo", ko: "학원 웹사이트·상담 챗 데모" } },
   bridgerecruit: { en: "BridgeRecruit", ko: "브릿지리크루트", thumb: "/screenshots/bridgerecruit/pipeline.svg", blurb: { en: "Admissions CRM inside Outlook", ko: "Outlook 안의 입학 상담 CRM" } },
   "lead-enrichment": { en: "Lead Enrichment CRM", ko: "B2B 리드 발굴 CRM", thumb: "/orbit/lead-enrichment.webp", blurb: { en: "Finds and qualifies B2B leads", ko: "B2B 리드 발굴·정리 도구" } }
 };
@@ -482,6 +483,17 @@ const SHIPPED_PROJECTS: Record<'en' | 'ko', ShippedProject[]> = {
       caseStudyId: "hagwon-readiness"
     },
     {
+      id: "lanternwick",
+      domains: ["ops"],
+      title: "Website and after-hours front desk for English academies",
+      status: "Live demo",
+      desc: "Interactive B2B demo for English hagwons: a four-page, mobile-first academy website in English, Korean and Spanish, with a front-desk concierge that answers parents' questions after hours and books a free trial class or 1:1 consultation in the chat. The school is fictional, and the demo concierge runs on scripted rules, not a live model.",
+      outcome: "From a parent's question to a trial booking in one chat, in three languages",
+      stack: ["TypeScript", "Vite", "Vercel", "Vercel Web Analytics"],
+      liveUrl: "https://demo.jason-portfolio.com",
+      caseStudyId: "lanternwick"
+    },
+    {
       id: "bridgerecruit",
       domains: ["ops", "automation"],
       title: "BridgeRecruit",
@@ -528,6 +540,17 @@ const SHIPPED_PROJECTS: Record<'en' | 'ko', ShippedProject[]> = {
       caseStudyId: "hagwon-readiness"
     },
     {
+      id: "lanternwick",
+      domains: ["ops"],
+      title: "영어학원을 위한 웹사이트와 24시간 상담 데스크",
+      status: "라이브 데모",
+      desc: "영어학원을 위한 인터랙티브 B2B 데모: 한국어·영어·스페인어를 지원하는 모바일 우선 4페이지 학원 웹사이트와, 상담 시간이 지난 뒤에도 학부모 질문에 답하고 채팅 안에서 무료 체험수업이나 1:1 상담을 예약하는 프런트 데스크 컨시어지. 학원은 가상이며, 데모 컨시어지는 실시간 AI 모델이 아니라 정해진 규칙으로 답합니다.",
+      outcome: "학부모 질문부터 체험수업 예약까지 채팅 하나로, 3개 언어 지원",
+      stack: ["TypeScript", "Vite", "Vercel", "Vercel Web Analytics"],
+      liveUrl: "https://demo.jason-portfolio.com",
+      caseStudyId: "lanternwick"
+    },
+    {
       id: "bridgerecruit",
       domains: ["ops", "automation"],
       title: "BridgeRecruit",
@@ -553,6 +576,14 @@ const SHIPPED_PROJECTS: Record<'en' | 'ko', ShippedProject[]> = {
 };
 
 const LOG: LogEntry[] = [
+  {
+    date: "2026-12-19",
+    type: "feature",
+    titleEn: "Lanternwick: a live demo website and front desk for English academies",
+    titleKo: "랜턴윅: 영어학원용 웹사이트·상담 데스크 라이브 데모",
+    descEn: "A fictional academy that directors can click through: four pages in English, Korean and Spanish, tap-to-book class times, and a concierge chat that books a free trial. Booking forms require privacy and under-14 guardian consent, and everything typed stays in the browser.",
+    descKo: "원장이 직접 눌러 볼 수 있는 가상의 학원입니다. 한국어·영어·스페인어 4페이지, 눌러서 예약하는 시간표, 무료 체험수업을 예약하는 상담 채팅으로 구성됩니다. 예약 양식은 개인정보 동의와 만 14세 미만 보호자 동의를 필수로 받으며, 입력한 내용은 브라우저에만 남습니다."
+  },
   {
     date: "2026-12-07",
     type: "launch",
@@ -717,7 +748,7 @@ const LOG: LogEntry[] = [
 
 type Locale = 'en' | 'ko';
 
-export const CASE_IDS = ['vodabi', 'chekki', 'seoul-commute', 'chekki-teacher', 'hagwon-readiness', 'bridgerecruit', 'lead-enrichment'];
+export const CASE_IDS = ['vodabi', 'chekki', 'seoul-commute', 'chekki-teacher', 'hagwon-readiness', 'lanternwick', 'bridgerecruit', 'lead-enrichment'];
 
 // URL scheme: /, /ko, /case/<id>, /ko/case/<id>. Each one is pre-rendered at build time.
 export function parsePath(path: string): { locale: Locale; caseId: string | null } {
