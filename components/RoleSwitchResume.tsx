@@ -108,6 +108,13 @@ export const RESUME_DATA = {
           }
         },
         {
+          tag: { en: "Call-Quality Evaluation", ko: "통화 품질 평가" },
+          text: {
+            en: "Built an evaluation tool scoring LLM call-quality grades against human QA labels for an enterprise pilot; compared prompt variants and keyword guards; improved STT handling and cited quotes.",
+            ko: "기업 파일럿을 위해 LLM 기반 통화 품질 채점을 사람 QA 라벨과 대조하는 평가 도구를 구축하고, 여러 프롬프트 안과 규칙 기반 키워드 가드를 비교해 사람 채점자와의 일치도를 높였으며, 화자 분리 보정과 STT 오류 처리·오류율 시나리오 검증, 근거 인용 정확도를 개선함."
+          }
+        },
+        {
           tag: { en: "Mobile & Pilot Readiness", ko: "모바일 & 파일럿 준비" },
           text: {
             en: "Ahead of the enterprise rollout, made the voice test work end to end on phones: phone layouts from sign-up to report, calls kept alive on mobile, recovery from mic loss, silence and double starts.",
