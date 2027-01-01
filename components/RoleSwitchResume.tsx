@@ -108,6 +108,13 @@ export const RESUME_DATA = {
           }
         },
         {
+          tag: { en: "Call-Quality Evaluation", ko: "통화 품질 평가" },
+          text: {
+            en: "Built an evaluation tool that scores an LLM call-quality grader against human QA labels for an enterprise pilot. Compared prompt variants and rule-based keyword guards, raising agreement with human graders. Added speaker-diarization correction and STT error handling, tested robustness across STT error-rate scenarios, and improved the accuracy of evidence quotes cited for each score.",
+            ko: "기업 파일럿을 위해 LLM 기반 통화 품질 채점을 사람이 매긴 QA 라벨과 대조하는 평가 도구를 구축함. 여러 프롬프트 변형과 규칙 기반 키워드 가드를 비교해 사람 채점자와의 일치도를 높임. 화자 분리 보정과 STT 오류 처리를 추가해 STT 오류율 시나리오별로 검증하고, 모델이 점수 근거로 인용하는 발췌의 정확도를 개선함."
+          }
+        },
+        {
           tag: { en: "Mobile & Pilot Readiness", ko: "모바일 & 파일럿 준비" },
           text: {
             en: "Ahead of the enterprise rollout, made the voice test work end to end on phones: phone layouts from sign-up to report, calls kept alive on mobile, recovery from mic loss, silence and double starts.",
@@ -791,7 +798,7 @@ export default function UnifiedResume({ locale, theme }: ResumeProps) {
               font-size: 8.8pt !important;
               color: #374151 !important;
               line-height: 1.38 !important;
-              margin-bottom: 3pt !important;
+              margin-bottom: 1.5pt !important;
               padding-left: 10pt !important;
               text-indent: -10pt !important;
             }
